@@ -1,0 +1,351 @@
+/* =========================================================================
+   styl.css — wspólne style strony „Pomocnik Rodziny".
+   Zasady: ciepło, spokój, wysoki kontrast (WCAG AA), duża czytelna typografia,
+   mobile-first, tryb jasny i ciemny, szacunek dla prefers-reduced-motion.
+   Brak zewnętrznych CDN-ów i fontów — wszystko lokalnie, systemowe fonty.
+   ========================================================================= */
+
+/* ---------- Zmienne kolorów: tryb jasny (domyślny) ---------- */
+:root {
+  --tlo:            #fbf7f1;  /* ciepła kość słoniowa */
+  --tlo-karta:      #ffffff;
+  --tlo-sekcja:    #f3ece1;
+  --tekst:          #241c15;  /* prawie-czarny ciepły — kontrast > 12:1 na tle */
+  --tekst-sub:      #5a4d3f;  /* ok. 7:1 na tle — AA dla dużego i normalnego */
+  --akcent:         #a8431f;  /* ciepła terakota — kontrast > 4.5:1 na białym */
+  --akcent-ciemny:  #7f2f13;
+  --akcent-tlo:     #fbe6dc;
+  --ramka:          #e0d4c2;
+  --zielony:        #1f6b3a;  /* dla stanów „bezpieczne/zgoda" */
+  --zielony-tlo:    #e4f1e8;
+  --focus:          #0b5bd3;
+  --cien: 0 2px 10px rgba(60, 40, 20, 0.08);
+  --cien-karta: 0 4px 20px rgba(60, 40, 20, 0.10);
+  --promien: 16px;
+  --szer-max: 1120px;
+}
+
+/* ---------- Tryb ciemny ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-motyw="jasny"]) {
+    --tlo:            #1a1511;
+    --tlo-karta:      #241d17;
+    --tlo-sekcja:    #221b15;
+    --tekst:          #f6efe6;
+    --tekst-sub:      #cdbfac;
+    --akcent:         #f0a07c;  /* jaśniejsza terakota — kontrast na ciemnym tle */
+    --akcent-ciemny:  #f6b592;
+    --akcent-tlo:     #3a251b;
+    --ramka:          #3e342a;
+    --zielony:        #7bd49a;
+    --zielony-tlo:    #1f3326;
+    --focus:          #8ab6ff;
+    --cien: 0 2px 10px rgba(0, 0, 0, 0.4);
+    --cien-karta: 0 4px 20px rgba(0, 0, 0, 0.5);
+  }
+}
+/* Ręczne przełączenie (atrybut na <html>) nadpisuje system */
+:root[data-motyw="ciemny"] {
+  --tlo:#1a1511; --tlo-karta:#241d17; --tlo-sekcja:#221b15;
+  --tekst:#f6efe6; --tekst-sub:#cdbfac; --akcent:#f0a07c; --akcent-ciemny:#f6b592;
+  --akcent-tlo:#3a251b; --ramka:#3e342a; --zielony:#7bd49a; --zielony-tlo:#1f3326;
+  --focus:#8ab6ff; --cien:0 2px 10px rgba(0,0,0,.4); --cien-karta:0 4px 20px rgba(0,0,0,.5);
+}
+
+/* ---------- Reset i podstawy ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+body {
+  margin: 0;
+  overflow-wrap: break-word;    /* długie teksty i znaczniki nie rozpychają strony w poziomie */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1.125rem;          /* 18px bazowo — czytelnie */
+  line-height: 1.65;
+  color: var(--tekst);
+  background: var(--tlo);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 0.5em; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); margin: 0 0 0.6em; }
+h3 { font-size: clamp(1.2rem, 2.2vw, 1.5rem); margin: 0 0 0.4em; }
+p  { margin: 0 0 1em; max-width: 62ch; }
+a  { color: var(--akcent); }
+a:hover { color: var(--akcent-ciemny); }
+img { max-width: 100%; height: auto; display: block; }
+ul  { padding-left: 1.3em; }
+li  { margin-bottom: 0.4em; }
+
+/* ---------- Dostępność: focus i skip-link ---------- */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.skip-link {
+  position: absolute; left: 0; top: -60px;
+  background: var(--akcent); color: #fff; padding: 12px 18px;
+  z-index: 1000; border-radius: 0 0 8px 0; font-weight: 700;
+  transition: top 0.15s ease;
+}
+.skip-link:focus { top: 0; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Układ ---------- */
+.kontener { width: 100%; max-width: var(--szer-max); margin: 0 auto; padding: 0 20px; }
+section { padding: 56px 0; }
+.sekcja-tlo { background: var(--tlo-sekcja); }
+.srodek { text-align: center; }
+.srodek p { margin-left: auto; margin-right: auto; }
+
+/* ---------- Nagłówek / nawigacja ---------- */
+.top {
+  position: sticky; top: 0; z-index: 100;
+  background: color-mix(in srgb, var(--tlo) 92%, transparent);
+  backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid var(--ramka);
+}
+.top .kontener { display: flex; align-items: center; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+.logo { font-weight: 800; font-size: 1.25rem; color: var(--tekst); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.logo .znak { width: 34px; height: 34px; flex: 0 0 auto; }
+.nawigacja { margin-left: auto; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.nawigacja a { color: var(--tekst); text-decoration: none; padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 1rem; }
+.nawigacja a:hover, .nawigacja a[aria-current="page"] { background: var(--akcent-tlo); color: var(--akcent-ciemny); }
+.menu-przycisk { display: none; }
+.motyw-przycisk {
+  background: transparent; border: 1px solid var(--ramka); color: var(--tekst);
+  border-radius: 8px; padding: 8px 10px; cursor: pointer; font-size: 1.1rem; line-height: 1;
+}
+.motyw-przycisk:hover { background: var(--akcent-tlo); }
+
+/* ---------- Przyciski ---------- */
+.btn {
+  display: inline-block; font-weight: 700; font-size: 1.05rem;
+  padding: 14px 26px; border-radius: 999px; text-decoration: none; cursor: pointer;
+  border: 2px solid transparent; transition: transform 0.12s ease, background 0.15s ease;
+}
+.btn-glowny { background: var(--akcent); color: #fff; }
+.btn-glowny:hover { background: var(--akcent-ciemny); color: #fff; transform: translateY(-1px); }
+.btn-drugi { background: transparent; color: var(--akcent); border-color: var(--akcent); }
+.btn-drugi:hover { background: var(--akcent-tlo); color: var(--akcent-ciemny); }
+.btn-grupa { display: flex; flex-wrap: wrap; gap: 14px; }
+.srodek .btn-grupa { justify-content: center; }
+
+/* ---------- Hero ---------- */
+.hero { padding: 72px 0 64px; }
+.hero-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
+.hero .nad { color: var(--akcent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.95rem; margin: 0 0 12px; }
+.hero .lead { font-size: 1.3rem; color: var(--tekst-sub); max-width: 54ch; }
+.hero-wizual {
+  background: var(--akcent-tlo); border: 1px solid var(--ramka); border-radius: var(--promien);
+  aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 24px; color: var(--tekst-sub);
+}
+
+/* ---------- Karty / siatki ---------- */
+.siatka { display: grid; gap: 22px; grid-template-columns: 1fr; }
+.siatka-2 { grid-template-columns: 1fr; }
+.siatka-3 { grid-template-columns: 1fr; }
+.karta {
+  background: var(--tlo-karta); border: 1px solid var(--ramka);
+  border-radius: var(--promien); padding: 26px; box-shadow: var(--cien);
+}
+.karta h3 { margin-top: 0; }
+.ikona {
+  width: 52px; height: 52px; border-radius: 12px; background: var(--akcent-tlo);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 14px; color: var(--akcent);
+}
+.filar { border-top: 4px solid var(--akcent); }
+
+/* ---------- „Senior mówi → dzieje się" ---------- */
+.krok { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; }
+.krok .mowi {
+  background: var(--akcent-tlo); color: var(--akcent-ciemny); border-radius: 12px;
+  padding: 14px 18px; font-size: 1.15rem; font-weight: 700;
+}
+.krok .dzieje { color: var(--tekst-sub); }
+
+/* ---------- Blok zgody / zaufania ---------- */
+.zgoda {
+  background: var(--zielony-tlo); border: 1px solid color-mix(in srgb, var(--zielony) 40%, var(--ramka));
+  border-left: 6px solid var(--zielony); border-radius: var(--promien); padding: 24px 26px;
+}
+.zgoda h3 { color: var(--zielony); }
+.plakietka {
+  display: inline-flex; align-items: center; gap: 8px; background: var(--zielony-tlo);
+  color: var(--zielony); border: 1px solid var(--zielony); border-radius: 999px;
+  padding: 6px 14px; font-weight: 700; font-size: 0.95rem;
+}
+
+/* ---------- Cennik ---------- */
+.cennik-grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
+.plan { position: relative; display: flex; flex-direction: column; }
+.plan.wyrozniony { border-color: var(--akcent); border-width: 2px; box-shadow: var(--cien-karta); }
+.plan .wstazka {
+  position: absolute; top: -14px; left: 26px; background: var(--akcent); color: #fff;
+  padding: 4px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+}
+.plan .cena { font-size: 2.4rem; font-weight: 800; color: var(--tekst); }
+.plan .cena small { font-size: 1rem; font-weight: 600; color: var(--tekst-sub); }
+.plan ul { list-style: none; padding: 0; margin: 16px 0 24px; }
+.plan li { padding-left: 30px; position: relative; }
+.plan li::before { content: "✓"; position: absolute; left: 0; color: var(--zielony); font-weight: 800; }
+.plan .btn { margin-top: auto; text-align: center; }
+
+/* ---------- Opinie ---------- */
+.opinia { font-size: 1.15rem; }
+.opinia blockquote { margin: 0 0 12px; font-style: italic; }
+.opinia .autor { color: var(--tekst-sub); font-size: 0.95rem; }
+.placeholder-tag {
+  display: inline-block; background: #fff3cd; color: #665200; border: 1px solid #e0cd7a;
+  padding: 2px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px;
+}
+/* .placeholder-tag ma własne, stałe kolory (żółte tło, ciemny tekst) — czytelny w obu trybach */
+
+/* ---------- FAQ (szczegóły/akordeon natywny) ---------- */
+.faq details {
+  background: var(--tlo-karta); border: 1px solid var(--ramka); border-radius: 12px;
+  padding: 4px 20px; margin-bottom: 14px;
+}
+.faq summary {
+  cursor: pointer; font-weight: 700; font-size: 1.15rem; padding: 14px 0; list-style: none;
+  display: flex; justify-content: space-between; gap: 12px; align-items: center;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 1.6rem; color: var(--akcent); font-weight: 400; }
+.faq details[open] summary::after { content: "–"; }
+.faq details > p { padding-bottom: 14px; margin-bottom: 0; }
+
+/* ---------- Formularz ---------- */
+.formularz { max-width: 640px; }
+.pole { margin-bottom: 20px; }
+.pole label { display: block; font-weight: 700; margin-bottom: 6px; }
+.pole .wymagane { color: var(--akcent); }
+.pole input, .pole select, .pole textarea {
+  width: 100%; font: inherit; padding: 14px 16px; border: 2px solid var(--ramka);
+  border-radius: 10px; background: var(--tlo-karta); color: var(--tekst);
+}
+.pole input:focus, .pole select:focus, .pole textarea:focus { border-color: var(--focus); outline: none; }
+.pole input[aria-invalid="true"], .pole textarea[aria-invalid="true"] { border-color: var(--akcent); }
+.blad { color: var(--akcent-ciemny); font-weight: 600; font-size: 0.95rem; margin-top: 6px; min-height: 1px; }
+.zgoda-pole { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+.zgoda-pole input { width: 24px; height: 24px; margin-top: 4px; }
+.formularz-info {
+  background: var(--tlo-sekcja); border: 1px solid var(--ramka); border-radius: 12px;
+  padding: 16px 18px; font-size: 0.95rem; color: var(--tekst-sub); margin-top: 18px;
+}
+.komunikat-sukces {
+  background: var(--zielony-tlo); border: 1px solid var(--zielony); border-left: 6px solid var(--zielony);
+  color: var(--tekst); padding: 20px 24px; border-radius: 12px;
+}
+
+/* ---------- Stopka ---------- */
+.stopka { background: var(--tlo-sekcja); border-top: 1px solid var(--ramka); padding: 48px 0 32px; margin-top: 24px; }
+.stopka-grid { display: grid; gap: 28px; grid-template-columns: 1fr; }
+.stopka h4 { margin: 0 0 12px; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tekst-sub); }
+.stopka a { color: var(--tekst); text-decoration: none; display: block; padding: 4px 0; }
+.stopka a:hover { color: var(--akcent); text-decoration: underline; }
+.stopka .drobne { color: var(--tekst-sub); font-size: 0.9rem; margin-top: 28px; border-top: 1px solid var(--ramka); padding-top: 20px; }
+
+/* ---------- Pomocnicze ---------- */
+.uwaga-placeholder {
+  background: #fff3cd; color: #5c4a00; border: 1px dashed #c9a93b;
+  padding: 14px 18px; border-radius: 10px; font-size: 0.95rem; margin: 20px 0;
+}
+.foto-placeholder {
+  background: repeating-linear-gradient(45deg, var(--tlo-sekcja), var(--tlo-sekcja) 12px, var(--akcent-tlo) 12px, var(--akcent-tlo) 24px);
+  border: 2px dashed var(--ramka); border-radius: var(--promien);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 24px; min-height: 180px; color: var(--tekst-sub); font-weight: 600;
+}
+
+/* =========================================================================
+   Desktop / większe ekrany
+   ========================================================================= */
+@media (min-width: 720px) {
+  .siatka-2 { grid-template-columns: 1fr 1fr; }
+  .siatka-3 { grid-template-columns: repeat(3, 1fr); }
+  .hero-grid { grid-template-columns: 1.1fr 0.9fr; }
+  .cennik-grid { grid-template-columns: repeat(2, 1fr); }
+  .stopka-grid { grid-template-columns: 2fr 1fr 1fr; }
+}
+
+/* ---------- Nawigacja mobilna ---------- */
+@media (max-width: 719px) {
+  .menu-przycisk {
+    display: inline-flex; margin-left: auto; background: transparent; border: 1px solid var(--ramka);
+    color: var(--tekst); border-radius: 8px; padding: 10px 12px; cursor: pointer; font-size: 1rem; font-weight: 700; gap: 8px;
+  }
+  .nawigacja {
+    position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch;
+    background: var(--tlo); border-bottom: 1px solid var(--ramka); padding: 10px 20px 18px; gap: 2px;
+    margin-left: 0; display: none;
+  }
+  .nawigacja.otwarte { display: flex; }
+  .nawigacja a { font-size: 1.1rem; padding: 14px 12px; }
+  .top .kontener { position: relative; flex-wrap: wrap; }
+}
+
+
+/* =========================================================================
+   Uzupełnienia (grudzień 2026): trzy plany,
+   tabela cen, poprawki układu na telefonie.
+   ========================================================================= */
+
+
+/* Trzy plany obok siebie na szerokim ekranie */
+.cennik-3 { display: grid; gap: 24px; grid-template-columns: 1fr; }
+.plan .cena-opis { margin: 0 0 4px; color: var(--tekst-sub); }
+.plan h4 { margin: 12px 0 0; font-size: 1rem; }
+
+/* Tabela cen: przewija się tylko w swoim pudełku, nagłówki nie są ucinane */
+.tabela-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0; border: 1px solid var(--ramka); border-radius: 12px; }
+table.ceny { border-collapse: collapse; width: 100%; min-width: 520px; background: var(--tlo-karta); }
+table.ceny th, table.ceny td { text-align: left; padding: 12px 16px; vertical-align: top; border-bottom: 1px solid var(--ramka); white-space: normal; overflow-wrap: break-word; }
+table.ceny thead th { background: var(--tlo-sekcja); font-weight: 800; }
+table.ceny tr:last-child td, table.ceny tr:last-child th { border-bottom: 0; }
+table.ceny td.kwota { font-weight: 800; white-space: nowrap; }
+
+/* Przycisk „Mów" i tym podobne etykiety na ekranie */
+.etykieta-ekran { display: inline-block; background: var(--akcent-tlo); color: var(--akcent-ciemny); border-radius: 8px; padding: 1px 10px; font-weight: 800; }
+
+@media (min-width: 960px) {
+  .cennik-3 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 560px) {
+  .krok { grid-template-columns: 1fr; gap: 8px; }
+  .karta { padding: 20px; }
+  .btn { padding: 14px 20px; }
+  section { padding: 40px 0; }
+  .hero { padding: 48px 0 40px; }
+}
+
+/* =========================================================================
+   Wydanie 1 (18.12.2026): ilustracje SVG zamiast zdjęć, formularz zgłoszenia.
+   ========================================================================= */
+.ilustracja svg { display: block; width: 100%; height: auto; max-width: 420px; margin: 0 auto; }
+.ilustracja-dymki { padding: 12px; }
+
+/* Pułapka na automaty: poza ekranem, niewidoczna dla ludzi (aria-hidden w HTML) */
+.pulapka { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+/* Klauzula informacyjna pod zgodą */
+.klauzula { font-size: 0.95rem; color: var(--tekst-sub); max-width: 640px; margin: -4px 0 20px; }
+
+/* Błąd wysyłki formularza */
+.komunikat-blad {
+  background: var(--akcent-tlo); border: 1px solid var(--akcent); border-left: 6px solid var(--akcent);
+  color: var(--tekst); padding: 16px 20px; border-radius: 12px; margin-top: 18px;
+}
+.komunikat-blad p { margin: 0 0 8px; }
+.komunikat-blad p:last-child { margin-bottom: 0; }
+.btn[disabled] { opacity: 0.7; cursor: progress; transform: none; }
+
+.wersja-dokumentu { color: var(--tekst-sub); font-weight: 700; margin-top: -8px; }

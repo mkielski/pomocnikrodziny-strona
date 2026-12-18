@@ -1,0 +1,55 @@
+/* =========================================================================
+   dane-strony.js — JEDYNE MIEJSCE do edycji cen, nazw i danych kontaktowych.
+   Zmieniasz tu wartości, a cała strona aktualizuje się sama (patrz strona.js).
+
+   Wpisuj tu tylko potwierdzone dane. Nie zostawiaj tymczasowych wpisów:
+   strona wstawia każdą wartość dosłownie (patrz README.md).
+
+   Ceny: zatwierdzone 13.12.2026, brutto, w złotych („ceny na start”).
+   Wydanie 1 (18.12.2026): bez płatności online i bez regulaminu na stronie.
+   ========================================================================= */
+
+const DANE_STRONY = {
+  /* --- Marka --- */
+  marka: "Pomocnik Rodziny",        // marka i domena pomocnikrodziny.pl: decyzja 18.12.2026; „Pomocnik” to nazwa asystenta w aplikacji
+  aplikacja: "Pomocnik",
+  haslo: "Tablet, z którym Twój rodzic po prostu rozmawia. Ty masz spokój.",
+
+  /* --- Dane firmy (do stopki, klauzuli w formularzu i prywatności) --- */
+  firma: {
+    nazwa: "SYLWIA FURTAK",           // firma z CEIDG (jednoosobowa działalność gospodarcza)
+    wlascicielka: "Sylwia Furtak",
+    nip: "8942864130",
+    regon: "387699135",
+    adres: "ul. Jedności Narodowej 66/17, 50-258 Wrocław",
+    domena: "pomocnikrodziny.pl",
+    ceidg: "https://aplikacja.ceidg.gov.pl/ceidg/ceidg.public.ui/SearchDetails.aspx?Id=df2261d3-3f3d-454c-99fb-2e94c61c507e",
+  },
+
+  /* --- Kontakt (podane przez właścicielkę 18.12.2026) --- */
+  kontakt: {
+    telefon: "739 900 739",           // link budowany jako tel:+48739900739 (strona.js dodaje +48)
+    email: "kontakt@pomocnikrodziny.pl",
+    godziny: "odpowiadamy w ciągu 24 godzin", // zamiast godzin pracy telefonu
+  },
+
+  /* --- Cennik (ceny brutto, zł) --- */
+  cennik: {
+    waluta: "zł",
+    konfiguracja: "349",            // jednorazowo
+    wizyta: "+200",                 // plus dojazd; obszar ustalamy przy zgłoszeniu
+    planPodstawowy: "49",           // zł / mies.
+    planZOpieka: "79",
+    planPelna: "129",
+  },
+
+  /* --- Linki prawne --- */
+  linki: {
+    prywatnosc: "prywatnosc.html",
+    // regulamin: brak w Wydaniu 1 — klient dostaje go przed zawarciem umowy
+  },
+};
+
+/* Udostępnij config zarówno w przeglądarce, jak i (gdyby ktoś chciał) w Node. */
+if (typeof window !== "undefined") window.DANE_STRONY = DANE_STRONY;
+if (typeof module !== "undefined") module.exports = DANE_STRONY;

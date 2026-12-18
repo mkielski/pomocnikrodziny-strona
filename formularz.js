@@ -1,0 +1,217 @@
+/* =========================================================================
+   formularz.js — formularz zgłoszenia („Zgłoś się, oddzwonimy”).
+   - sprawdza pola w przeglądarce (wymagane: imię, e-mail, zgoda),
+   - wysyła zgłoszenie JSON-em na ADRES_ZGLOSZEN (POST),
+   - 204 (albo inna odpowiedź 2xx) -> dziekujemy.html,
+   - 429, inne 4xx, 5xx, błąd sieci -> czytelny komunikat z mailem i telefonem.
+   Bez localStorage, bez trackerów, bez zewnętrznych skryptów.
+   Pole „website” to pułapka na boty: ludzie go nie widzą, wysyłamy je puste.
+   ========================================================================= */
+(function () {
+  "use strict";
+
+  var ADRES_ZGLOSZEN = "https://api.pomocnikrodziny.pl:8443/v1/public/lead";
+  var LIMIT_CZASU_MS = 15000;
+
+  var PLANY = ["podstawowy", "z-opieka", "pelna-opieka", "nie-wiem"];
+  var TABLET = ["mam", "kupie", "nie-wiem"];
+  var MAKS = { name: 80, phone: 30, city: 60, message: 1000 };
+
+  function pokazBlad(input, komunikat) {
+    var box = document.getElementById(input.id + "-blad");
+    input.setAttribute("aria-invalid", "true");
+    if (box) box.textContent = komunikat;
+  }
+  function wyczyscBlad(input) {
+    var box = document.getElementById(input.id + "-blad");
+    input.removeAttribute("aria-invalid");
+    if (box) box.textContent = "";
+  }
+
+  function walidujEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  }
+  function walidujTelefon(v) {
+    // pole opcjonalne; jeśli podane — cyfry, spacje, +, -, nawiasy
+    if (!v) return true;
+    return /^[+0-9][0-9 \-()]{6,}$/.test(v);
+  }
+
+  function daneKontaktu() {
+    var d = (typeof DANE_STRONY !== "undefined" && DANE_STRONY.kontakt) ? DANE_STRONY.kontakt : {};
+    return {
+      email: d.email || "kontakt@pomocnikrodziny.pl",
+      telefon: d.telefon || "739 900 739",
+    };
+  }
+
+  /* Komunikat błędu wysyłki: tekst + mail + telefon (budowane bez innerHTML). */
+  function pokazBladWysylki(box, tekst) {
+    var k = daneKontaktu();
+    var numer = String(k.telefon).replace(/[^+0-9]/g, "");
+    if (numer.charAt(0) !== "+") numer = "+48" + numer;
+
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var p1 = document.createElement("p");
+    p1.textContent = tekst;
+    var p2 = document.createElement("p");
+    p2.appendChild(document.createTextNode("Napisz do nas: "));
+    var mail = document.createElement("a");
+    mail.href = "mailto:" + k.email;
+    mail.textContent = k.email;
+    p2.appendChild(mail);
+    p2.appendChild(document.createTextNode(" albo zadzwoń: "));
+    var tel = document.createElement("a");
+    tel.href = "tel:" + numer;
+    tel.textContent = k.telefon;
+    p2.appendChild(tel);
+    p2.appendChild(document.createTextNode("."));
+    box.appendChild(p1);
+    box.appendChild(p2);
+    box.hidden = false;
+  }
+
+  function tekstBledu(status) {
+    if (status === 429) {
+      return "Przyszło od Ciebie za dużo zgłoszeń w krótkim czasie. Spróbuj ponownie za kilka minut.";
+    }
+    if (status >= 400 && status < 500) {
+      return "Nie udało się przyjąć zgłoszenia. Sprawdź, czy pola są dobrze wypełnione, i spróbuj jeszcze raz.";
+    }
+    if (status >= 500) {
+      return "Nasz serwer ma chwilowy kłopot i zgłoszenie nie dotarło.";
+    }
+    return "Nie udało się wysłać zgłoszenia. Sprawdź połączenie z internetem i spróbuj jeszcze raz.";
+  }
+
+  function wartosc(form, nazwa) {
+    var el = form.elements[nazwa];
+    return el ? String(el.value).trim() : "";
+  }
+
+  /* Zbiera dane w kształcie przyjmowanym przez endpoint. Puste pola opcjonalne pomijamy. */
+  function zbudujZgloszenie(form) {
+    var z = {
+      name: wartosc(form, "name"),
+      email: wartosc(form, "email"),
+      consent: true,
+      website: form.elements["website"] ? String(form.elements["website"].value) : "",
+    };
+    var phone = wartosc(form, "phone");
+    var plan = wartosc(form, "plan");
+    var tablet = wartosc(form, "tablet");
+    var city = wartosc(form, "city");
+    var message = wartosc(form, "message");
+    if (phone) z.phone = phone;
+    if (PLANY.indexOf(plan) !== -1) z.plan = plan;
+    if (TABLET.indexOf(tablet) !== -1) z.tablet = tablet;
+    if (city) z.city = city;
+    if (message) z.message = message;
+    return z;
+  }
+
+  function wyslij(zgloszenie) {
+    var kontroler = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var zegar = kontroler ? setTimeout(function () { kontroler.abort(); }, LIMIT_CZASU_MS) : null;
+    var opcje = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(zgloszenie),
+    };
+    if (kontroler) opcje.signal = kontroler.signal;
+    return fetch(ADRES_ZGLOSZEN, opcje).then(
+      function (res) { if (zegar) clearTimeout(zegar); return res.status; },
+      function () { if (zegar) clearTimeout(zegar); return 0; } // 0 = błąd sieci albo przekroczony czas
+    );
+  }
+
+  function obsluz(form) {
+    var bladWysylki = document.getElementById("formularz-blad");
+    var przycisk = form.querySelector('button[type="submit"]');
+    var tekstPrzycisku = przycisk ? przycisk.textContent : "";
+    var wysylanie = false;
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (wysylanie) return;
+      var ok = true;
+
+      var imie = form.elements["name"];
+      var email = form.elements["email"];
+      var telefon = form.elements["phone"];
+      var miasto = form.elements["city"];
+      var wiadomosc = form.elements["message"];
+      var zgoda = form.elements["consent"];
+
+      [imie, email, telefon, miasto, wiadomosc].forEach(function (el) { if (el) wyczyscBlad(el); });
+      var zgodaBox = document.getElementById("zgoda-blad");
+      if (zgodaBox) zgodaBox.textContent = "";
+      if (zgoda) zgoda.removeAttribute("aria-invalid");
+      if (bladWysylki) bladWysylki.hidden = true;
+
+      var vImie = imie.value.trim();
+      var vEmail = email.value.trim();
+      if (!vImie) { pokazBlad(imie, "Podaj imię, żebyśmy wiedzieli, jak się zwracać."); ok = false; }
+      else if (vImie.length > MAKS.name) { pokazBlad(imie, "Imię może mieć najwyżej " + MAKS.name + " znaków."); ok = false; }
+      if (!vEmail) { pokazBlad(email, "Podaj adres e-mail do kontaktu."); ok = false; }
+      else if (!walidujEmail(vEmail)) { pokazBlad(email, "To nie wygląda na poprawny adres e-mail."); ok = false; }
+      if (telefon) {
+        var vTel = telefon.value.trim();
+        if (vTel.length > MAKS.phone || !walidujTelefon(vTel)) { pokazBlad(telefon, "Numer telefonu wygląda na niepełny albo za długi."); ok = false; }
+      }
+      if (miasto && miasto.value.trim().length > MAKS.city) { pokazBlad(miasto, "Nazwa miejscowości może mieć najwyżej " + MAKS.city + " znaków."); ok = false; }
+      if (wiadomosc && wiadomosc.value.trim().length > MAKS.message) { pokazBlad(wiadomosc, "Wiadomość może mieć najwyżej " + MAKS.message + " znaków."); ok = false; }
+      if (!zgoda || !zgoda.checked) {
+        if (zgodaBox) zgodaBox.textContent = "Potrzebujemy Twojej zgody, żeby się odezwać.";
+        if (zgoda) zgoda.setAttribute("aria-invalid", "true");
+        ok = false;
+      }
+
+      if (!ok) {
+        // fokus na pierwsze błędne pole (dostępność)
+        var pierwszyBlad = form.querySelector('[aria-invalid="true"]');
+        if (pierwszyBlad) pierwszyBlad.focus();
+        return;
+      }
+
+      wysylanie = true;
+      if (przycisk) { przycisk.disabled = true; przycisk.textContent = "Wysyłam…"; }
+
+      wyslij(zbudujZgloszenie(form)).then(function (status) {
+        if (status >= 200 && status < 300) {
+          window.location.href = "dziekujemy.html";
+          return;
+        }
+        wysylanie = false;
+        if (przycisk) { przycisk.disabled = false; przycisk.textContent = tekstPrzycisku; }
+        if (bladWysylki) {
+          pokazBladWysylki(bladWysylki, tekstBledu(status));
+          bladWysylki.setAttribute("tabindex", "-1");
+          bladWysylki.focus();
+        }
+      });
+    });
+  }
+
+  /* Przyciski „Pytam o plan …” ustawiają wybór planu w formularzu (ta sama strona albo ?plan=). */
+  function ustawPlan(form, plan) {
+    var select = form.elements["plan"];
+    if (select && PLANY.indexOf(plan) !== -1) select.value = plan;
+  }
+  function initWyborPlanu(form) {
+    try {
+      var zAdresu = new URLSearchParams(window.location.search).get("plan");
+      if (zAdresu) ustawPlan(form, zAdresu);
+    } catch (e) {}
+    document.querySelectorAll("[data-plan]").forEach(function (el) {
+      el.addEventListener("click", function () { ustawPlan(form, el.getAttribute("data-plan")); });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var form = document.getElementById("formularz-kontakt");
+    if (!form) return;
+    obsluz(form);
+    initWyborPlanu(form);
+  });
+})();

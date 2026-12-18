@@ -1,44 +1,442 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" data-motyw>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pomocnik Rodziny — wkrótce</title>
-<meta name="description" content="Pomocnik Rodziny: tablet, z którym senior rozmawia głosem, i panel dla rodziny. Ruszamy wkrótce.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5f4a'/%3E%3Cpath d='M18 40c0-8 6-14 14-14s14 6 14 14' fill='none' stroke='%23f6efe3' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='20' r='6' fill='%23f6efe3'/%3E%3C/svg%3E">
-<style>
-  :root { color-scheme: light dark; --bg: light-dark(#f6efe3, #10201a); --ink: light-dark(#1b1b18, #f2ece1); --green: light-dark(#1f5f4a, #7fd0ad); --mute: light-dark(#4a4a44, #c9c2b6); --card: light-dark(#ffffff, #18302a); }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body { min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--ink);
-    font: 19px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 24px; }
-  main { max-width: 640px; width: 100%; }
-  .mark { width: 64px; height: 64px; margin-bottom: 20px; }
-  h1 { font-size: clamp(36px, 7vw, 54px); line-height: 1.05; margin: 0 0 14px; color: var(--green); letter-spacing: -.01em; }
-  .lead { font-size: 22px; margin: 0 0 22px; }
-  .card { background: var(--card); border-radius: 16px; padding: 20px 22px; margin: 0 0 22px; box-shadow: 0 1px 0 rgba(0,0,0,.05); }
-  .card p { margin: .3rem 0; }
-  .soon { display: inline-block; font-weight: 700; color: var(--bg); background: var(--green); border-radius: 999px; padding: .25rem .9rem; margin-bottom: 14px; font-size: 16px; }
-  a { color: var(--green); font-weight: 700; }
-  footer { font-size: 15px; color: var(--mute); }
-  footer p { margin: .2rem 0; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pomocnik Rodziny — tablet, z którym Twój rodzic po prostu rozmawia</title>
+  <meta name="description" content="Tablet dla starszej osoby, z którym się rozmawia. Przygotowujemy go pod konkretnego seniora i opiekujemy się nim na odległość. Konfiguracja 349 zł, abonament od 49 zł miesięcznie.">
+  <link rel="stylesheet" href="styl.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
 </head>
 <body>
-<main>
-  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f5f4a"/><path d="M18 40c0-8 6-14 14-14s14 6 14 14" fill="none" stroke="#f6efe3" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="20" r="6" fill="#f6efe3"/></svg>
-  <span class="soon">Wkrótce</span>
-  <h1>Pomocnik Rodziny</h1>
-  <p class="lead">Tablet, z którym senior po prostu rozmawia — po polsku, głosem. A rodzina może pomóc na odległość.</p>
-  <div class="card">
-    <p>Dzwonienie do bliskich jednym słowem, wiadomości i pogoda czytane na głos, prosty ekran z dużymi przyciskami.</p>
-    <p>Przygotowujemy start usługi. Chcesz wiedzieć jako pierwszy?</p>
-    <p>Napisz: <a href="mailto:kontakt@pomocnikrodziny.pl">kontakt@pomocnikrodziny.pl</a> · zadzwoń: <a href="tel:+48739900739">739 900 739</a></p>
-  </div>
-  <footer>
-    <p>Pomocnik Rodziny to usługa z asystentem AI. Nie jest urządzeniem medycznym ani systemem alarmowym — w nagłej sprawie dzwoń pod 112.</p>
-    <p>SYLWIA FURTAK · ul. Jedności Narodowej 66/17, 50-258 Wrocław · NIP 8942864130 · REGON 387699135</p>
+  <a class="skip-link" href="#tresc">Przejdź do treści</a>
+
+  <!-- ================= NAGŁÓWEK ================= -->
+  <header class="top">
+    <div class="kontener">
+      <a class="logo" href="index.html" aria-label="Pomocnik Rodziny — strona główna">
+        <svg class="znak" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+          <rect x="4" y="6" width="40" height="30" rx="7" fill="#a8431f"/>
+          <circle cx="16" cy="21" r="3.5" fill="#fff"/><circle cx="24" cy="21" r="3.5" fill="#fff"/><circle cx="32" cy="21" r="3.5" fill="#fff"/>
+          <path d="M18 36l6 7 6-7" fill="#a8431f"/>
+        </svg>
+        <span data-cfg="marka">Pomocnik Rodziny</span>
+      </a>
+      <button class="menu-przycisk" aria-expanded="false" aria-controls="nawigacja">☰ Menu</button>
+      <nav class="nawigacja" id="nawigacja" aria-label="Główne">
+        <a href="jak-to-dziala.html">Jak to działa</a>
+        <a href="#filary">Dlaczego</a>
+        <a href="#pomoc">Zdalna pomoc</a>
+        <a href="cennik.html">Cennik</a>
+        <a href="faq.html">Pytania</a>
+        <a href="#kontakt" class="btn btn-glowny" style="padding:10px 18px;color:#fff">Zgłoś się</a>
+        <button class="motyw-przycisk" type="button" aria-label="Przełącz tryb">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="tresc">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="kontener hero-grid">
+        <div>
+          <p class="nad">Tablet dla rodzica · rozmowa głosem</p>
+          <h1>Rodzic, który sam zadzwoni i z kimś pogada.</h1>
+          <p class="lead">
+            <strong data-cfg="marka">Pomocnik Rodziny</strong> to tablet, z którym Twój rodzic po prostu <strong>rozmawia</strong>.
+            Naciska jeden przycisk, mówi na głos — a pomocnik, czyli asystent AI, dzwoni do bliskich, przypomina o porze leku
+            (jak budzik), czyta pogodę i wiadomości. My przygotowujemy tablet pod konkretnego człowieka
+            i opiekujemy się nim na odległość. Zdalna pomoc jest zawsze <strong>widoczna na ekranie seniora</strong>.
+          </p>
+          <div class="btn-grupa">
+            <a class="btn btn-glowny" href="#kontakt">Zgłoś się, oddzwonimy</a>
+            <a class="btn btn-drugi" href="jak-to-dziala.html">Zobacz, jak działa</a>
+          </div>
+          <p style="margin-top:18px;color:var(--tekst-sub);font-size:1rem">
+            Ceny na start: konfiguracja <strong><span data-cfg="cennik.konfiguracja">349</span> zł</strong> jednorazowo · abonament od
+            <strong><span data-cfg="cennik.planPodstawowy">49</span> zł</strong> miesięcznie · bez umowy na czas określony
+          </p>
+        </div>
+        <div class="hero-wizual ilustracja" role="img" aria-label="Rysunek poglądowy: tablet z dużymi kaflami i przyciskiem „Mów”.">
+          <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+            <rect x="40" y="30" width="320" height="240" rx="26" stroke-width="6" style="fill:var(--tlo-karta);stroke:var(--tekst-sub)"/>
+            <rect x="70" y="58" width="122" height="70" rx="14" stroke-width="3" style="fill:var(--akcent-tlo);stroke:var(--ramka)"/>
+            <rect x="208" y="58" width="122" height="70" rx="14" stroke-width="3" style="fill:var(--akcent-tlo);stroke:var(--ramka)"/>
+            <rect x="70" y="142" width="122" height="52" rx="14" stroke-width="3" style="fill:var(--tlo-sekcja);stroke:var(--ramka)"/>
+            <rect x="208" y="142" width="122" height="52" rx="14" stroke-width="3" style="fill:var(--tlo-sekcja);stroke:var(--ramka)"/>
+            <rect x="70" y="208" width="260" height="44" rx="22" style="fill:var(--akcent)"/>
+            <text x="200" y="238" text-anchor="middle" font-size="24" font-weight="700" font-family="inherit" style="fill:var(--tlo-karta)">Mów</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= JAK TO DZIAŁA (senior mówi → dzieje się) ================= -->
+    <section class="sekcja-tlo" id="jak">
+      <div class="kontener">
+        <h2>Senior mówi — dzieje się.</h2>
+        <p style="color:var(--tekst-sub);max-width:60ch">
+          Bez uczenia się obsługi. Rodzic naciska przycisk <span class="etykieta-ekran">Mów</span> i mówi normalnie,
+          jakby prosił kogoś w pokoju obok. Pomocnik słucha, potwierdza i wykonuje.
+        </p>
+        <div class="siatka siatka-2" style="margin-top:28px">
+          <div class="krok"><span class="mowi">„Zadzwoń do Ani”</span><span class="dzieje">Pomocnik pyta „do Ani, córki?”, potwierdza i dzwoni. Rozmowy z rodziną przez aplikację działają przez Wi‑Fi, bez karty SIM.</span></div>
+          <div class="krok"><span class="mowi">„Jaka jest pogoda?”</span><span class="dzieje">Czyta prognozę na głos — rodzic nie musi niczego czytać ani klikać.</span></div>
+          <div class="krok"><span class="mowi">„Włącz radio”</span><span class="dzieje">Uruchamia radio. „Zrób głośniej” — robi głośniej.</span></div>
+          <div class="krok"><span class="mowi">„Przypomnij mi o 20:00”</span><span class="dzieje">Ustawia przypomnienie. O wyznaczonej porze odezwie się jak budzik — na przykład o porze leku. Pomocnik nie doradza w sprawach zdrowia.</span></div>
+          <div class="krok"><span class="mowi">„Poczytaj wiadomości”</span><span class="dzieje">Czyta wiadomości i listy od rodziny na głos.</span></div>
+          <div class="krok"><span class="mowi">„Co to jest…?”</span><span class="dzieje">Odpowiada na pytania. Czasem może się pomylić — to pomoc, nie wyrocznia.</span></div>
+        </div>
+        <p style="margin-top:24px"><a href="jak-to-dziala.html" class="btn btn-drugi">Pełny opis działania</a></p>
+      </div>
+    </section>
+
+    <!-- ================= CZTERY FILARY ================= -->
+    <section id="filary">
+      <div class="kontener">
+        <h2>Cztery rzeczy, które dostajesz</h2>
+        <div class="siatka siatka-2" style="margin-top:12px">
+          <div class="karta filar">
+            <div class="ikona" aria-hidden="true">🕊️</div>
+            <h3>Spokój</h3>
+            <p>Rodzic sam zadzwoni do bliskich, a gdy coś przestanie działać, pomożemy — także zdalnie.
+            Tablet przychodzi gotowy: senior nie musi niczego ustawiać.</p>
+          </div>
+          <div class="karta filar">
+            <div class="ikona" aria-hidden="true">🛡️</div>
+            <h3>Bezpieczeństwo</h3>
+            <p>Blokada innych programów i wyskakujących okien, a dzwonienie
+            do bliskich działa zawsze — także wtedy, gdy abonament nie jest opłacony.</p>
+          </div>
+          <div class="karta filar">
+            <div class="ikona" aria-hidden="true">🎛️</div>
+            <h3>Jawna pomoc</h3>
+            <p>Zdalnie pomagamy my, na Twoją prośbę albo prośbę rodzica. Każda zdalna pomoc jest
+            widoczna na ekranie seniora — nic nie dzieje się „za plecami”.</p>
+          </div>
+          <div class="karta filar">
+            <div class="ikona" aria-hidden="true">🌱</div>
+            <h3>Samodzielność</h3>
+            <p>Rodzic sam dzwoni, sam słucha wiadomości i radia, sam prosi o przypomnienie. Pomocnik ma
+            własne imię i głos, który wybierasz razem z rodziną.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TOWARZYSZ, NIE NADZÓR ================= -->
+    <section class="sekcja-tlo">
+      <div class="kontener">
+        <div class="siatka siatka-2" style="align-items:center">
+          <div>
+            <h2>Towarzysz na co dzień, nie nadzór</h2>
+            <p>Pomocnik to nie urządzenie „do pilnowania”. Rodzic może po prostu z nim porozmawiać,
+            posłuchać wiadomości czy zapytać o pogodę. Wolisz damski czy męski głos? Do wyboru są
+            <strong>dwa damskie i dwa męskie</strong>, bez dopłaty.</p>
+            <p><strong>Mówimy uczciwie:</strong> pomocnik to asystent AI, a nie człowiek. To nie jest terapia ani urządzenie medyczne, a pomocnik
+            nie doradza w sprawach zdrowia. Przypomnienie o leku to budzik. Tablet nie jest też urządzeniem
+            alarmowym.</p>
+          </div>
+          <div class="ilustracja ilustracja-dymki" role="img" aria-label="Rysunek poglądowy: dwa dymki rozmowy.">
+            <svg viewBox="0 0 400 240" aria-hidden="true" focusable="false">
+              <rect x="30" y="30" width="230" height="90" rx="22" stroke-width="4" style="fill:var(--tlo-karta);stroke:var(--tekst-sub)"/>
+              <path d="M70 118 L60 150 L100 118 Z" stroke-width="4" stroke-linejoin="round" style="fill:var(--tlo-karta);stroke:var(--tekst-sub)"/>
+              <rect x="64" y="66" width="160" height="12" rx="6" style="fill:var(--ramka)"/>
+              <rect x="140" y="130" width="230" height="80" rx="22" stroke-width="4" style="fill:var(--akcent-tlo);stroke:var(--akcent)"/>
+              <path d="M330 208 L344 232 L300 208 Z" stroke-width="4" stroke-linejoin="round" style="fill:var(--akcent-tlo);stroke:var(--akcent)"/>
+              <circle cx="215" cy="170" r="9" style="fill:var(--akcent)"/><circle cx="255" cy="170" r="9" style="fill:var(--akcent)"/><circle cx="295" cy="170" r="9" style="fill:var(--akcent)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ZDALNA POMOC (JAWNA) ================= -->
+    <section id="pomoc">
+      <div class="kontener">
+        <h2>Zdalna pomoc — widoczna, nie ukryta</h2>
+        <p style="max-width:62ch">
+          Gdy rodzic czegoś nie potrafi, nie musisz jechać przez pół Polski. Zdalnie pomagamy my: możemy zmienić kontakt, ustawić przypomnienie, pokazać, co nacisnąć. Kontakty i ustawienia rodzina zmienia też sama na tablecie (Ustawienia → Kontakty); w planach Z opieką i Pełna opieka zrobimy to za Ciebie zdalnie. Przypomnienia rodzic ustawia głosem w rozmowie z pomocnikiem.
+        </p>
+        <div class="zgoda" style="margin-top:12px">
+          <h3>Rodzic zawsze widzi, że ktoś pomaga</h3>
+          <p>Zdalna pomoc jest <strong>zawsze widoczna na ekranie seniora</strong> — wyraźnym napisem.
+          Nic nie dzieje się „za plecami”.</p>
+          <ul>
+            <li><strong>Pomagamy my, na prośbę.</strong> Zdalnie pomagamy wtedy, gdy poprosisz Ty albo rodzic.</li>
+            <li><strong>Senior wyraża zgodę sam.</strong> Przy pierwszym uruchomieniu na tablecie jest ekran zgody: co pomocnik zapamiętuje i czy zgadza się na pomoc z daleka.</li>
+            <li><strong>Kamera tylko za zgodą seniora.</strong> Senior może pokazać coś kamerą tabletu na żywo — zawsze ze znakiem na ekranie i tylko gdy sam to potwierdzi na ekranie. Osoba pomagająca z daleka nie może sama włączyć kamery.</li>
+          </ul>
+          <p style="margin-bottom:0">
+            To nie jest aplikacja do podglądania. To <strong>jawna, zgodna pomoc</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DOSTĘPNOŚĆ / DOPASOWANIE ================= -->
+    <section class="sekcja-tlo">
+      <div class="kontener">
+        <h2>Dopasowane do tego, jak rodzic widzi, słyszy i dotyka</h2>
+        <p style="max-width:62ch">Przy pierwszym uruchomieniu robimy z seniorem krótkie <strong>dopasowanie</strong> —
+        razem, bez pośpiechu. To ustawienie wyglądu i dźwięku, nie badanie wzroku ani słuchu.</p>
+        <div class="siatka siatka-3" style="margin-top:12px">
+          <div class="karta">
+            <div class="ikona" aria-hidden="true">🔠</div>
+            <h3>Litery i kontrast</h3>
+            <p>Wielkość liter i kontrast dobieramy tak, żeby rodzic czytał wygodnie.</p>
+          </div>
+          <div class="karta">
+            <div class="ikona" aria-hidden="true">🔊</div>
+            <h3>Głośność i tempo mowy</h3>
+            <p>Głośność i tempo, w jakim mówi pomocnik, ustawiamy wspólnie z rodzicem.</p>
+          </div>
+          <div class="karta">
+            <div class="ikona" aria-hidden="true">👆</div>
+            <h3>Czułość dotyku</h3>
+            <p>Dla niepewnych rąk: ekran reaguje tak, żeby przypadkowe dotknięcie nie psuło rozmowy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BEZPIECZEŃSTWO I PRYWATNOŚĆ ================= -->
+    <section id="prywatnosc-skrot">
+      <div class="kontener">
+        <h2>Bezpieczeństwo i prywatność</h2>
+        <div class="siatka siatka-2" style="margin-top:12px">
+          <div class="karta">
+            <h3>Gdzie leżą dane</h3>
+            <p>Kontakty, przypomnienia i notatki są <strong>na tablecie</strong>. Treści rozmów nie zapisujemy
+            na naszym serwerze. Nasz serwer w Unii Europejskiej trzyma dane klienta, stan abonamentu
+            i stan techniczny tabletu — bez treści rozmów.</p>
+            <p style="margin-bottom:0"><a href="prywatnosc.html">Czytaj o prywatności →</a></p>
+          </div>
+          <div class="karta">
+            <h3>AI pomaga, ale nie jest wyrocznią</h3>
+            <p>Pomocnik to asystent oparty na sztucznej inteligencji, nie człowiek. Potrafi się pomylić — mówimy to otwarcie.
+            Pomocnik nie jest urządzeniem medycznym i nie zastępuje lekarza ani służb ratunkowych.
+            Do rozmowy z pomocnikiem potrzebny jest internet (Wi‑Fi albo karta SIM z internetem).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CENNIK ================= -->
+    <section class="sekcja-tlo" id="cennik">
+      <div class="kontener">
+        <h2 class="srodek">Prosty cennik — ceny na start</h2>
+        <p class="srodek" style="color:var(--tekst-sub)">Ceny brutto. Raz konfiguracja, potem abonament miesięczny — bez umowy na czas określony, zrezygnujesz w każdej chwili.
+        Płatność ustalimy przy rozmowie; regulamin usługi dostaniesz przed zawarciem umowy.</p>
+
+        <div class="karta" style="margin-top:28px">
+          <h3>Na start, jednorazowo: konfiguracja <span data-cfg="cennik.konfiguracja">349</span> zł</h3>
+          <p>Przygotowanie tabletu pod konkretnego seniora, rozmowa z rodziną (ok. 30 minut), ustawienie, test,
+          wysyłka kurierem i dwa telefony wdrożeniowe w pierwszym miesiącu. Tablet to jeden obsługiwany model:
+          Samsung Galaxy Tab A11+ 5G, który kupujesz sam w dowolnym sklepie
+          i wysyłasz do nas albo zamawiasz na nasz adres. Tabletów nie sprzedajemy. Karta SIM nie jest konieczna:
+          rozmowy z rodziną przez aplikację działają przez Wi‑Fi. Kartę SIM (u wybranego operatora, płacisz mu bezpośrednio)
+          potrzebujesz tylko do zwykłych połączeń telefonicznych i SMS-ów.</p>
+        </div>
+
+        <div class="cennik-3" style="margin-top:28px">
+          <div class="karta plan">
+            <h3>Podstawowy</h3>
+            <p class="cena"><span data-cfg="cennik.planPodstawowy">49</span> zł <small>/ miesiąc</small></p>
+            <p class="cena-opis">Rodzina zmienia kontakty i ustawienia sama na tablecie.</p>
+            <ul>
+              <li>Rozmowa z pomocnikiem w rozsądnym dziennym limicie</li>
+              <li>Aktualizacje i poprawki</li>
+              <li>Pomoc mailowa, odpowiedź do 2 dni roboczych</li>
+              <li>1 opiekun z dostępem</li>
+            </ul>
+            <a href="#kontakt" class="btn btn-drugi" data-plan="podstawowy">Pytam o Podstawowy</a>
+          </div>
+          <div class="karta plan wyrozniony">
+            <span class="wstazka">Polecany</span>
+            <h3>Z opieką</h3>
+            <p class="cena"><span data-cfg="cennik.planZOpieka">79</span> zł <small>/ miesiąc</small></p>
+            <p class="cena-opis">Zmiany robimy my, na Twoją prośbę.</p>
+            <ul>
+              <li>Wszystko z planu Podstawowego</li>
+              <li>Kontakty, przypomnienia i ustawienia zmieniamy zdalnie</li>
+              <li>Telefon w godzinach pracy, odpowiedź w ciągu 24 godzin</li>
+              <li>Comiesięczny przegląd tabletu</li>
+              <li>2 opiekunów</li>
+            </ul>
+            <a href="#kontakt" class="btn btn-glowny" data-plan="z-opieka">Pytam o Z opieką</a>
+          </div>
+          <div class="karta plan">
+            <h3>Pełna opieka</h3>
+            <p class="cena"><span data-cfg="cennik.planPelna">129</span> zł <small>/ miesiąc</small></p>
+            <p class="cena-opis">Jesteśmy pod ręką także wieczorem.</p>
+            <ul>
+              <li>Wszystko z planu Z opieką</li>
+              <li>Odpowiedź tego samego dnia, także wieczorem i w weekend</li>
+              <li>Rozmowa z rodziną co kwartał i dostrajanie pomocnika</li>
+              <li>Tablet zastępczy przy awarii</li>
+              <li>Do 4 opiekunów</li>
+            </ul>
+            <a href="#kontakt" class="btn btn-drugi" data-plan="pelna-opieka">Pytam o Pełną opiekę</a>
+          </div>
+        </div>
+        <p class="srodek" style="margin-top:22px;color:var(--tekst-sub);font-size:0.95rem">
+          Gdy abonament nie jest opłacony, tablet <strong>zawsze dalej dzwoni</strong> i działają zapisane przypomnienia. Szczegóły w cenniku.
+        </p>
+        <p class="srodek"><a href="cennik.html">Pełny cennik i szczegóły →</a></p>
+      </div>
+    </section>
+
+    <!-- ================= FAQ (skrót) ================= -->
+    <section class="faq" id="faq">
+      <div class="kontener">
+        <h2>Najczęstsze pytania</h2>
+        <details>
+          <summary>Czy rodzic musi się tego uczyć?</summary>
+          <p>Nie. Tablet przychodzi gotowy, a rodzic naciska przycisk „Mów” i mówi. Wszystko ustawiamy my, razem z rodziną.</p>
+        </details>
+        <details>
+          <summary>Co, jeśli przestanę płacić abonament?</summary>
+          <p>Tablet <strong>zawsze dalej dzwoni</strong>: rodzic może dzwonić do bliskich głosem i przyciskami oraz odbierać
+          połączenia. Działają też zapisane przypomnienia i krótka, uproszczona rozmowa z pomocnikiem z dziennym limitem. Pełna rozmowa, poczta,
+          wiadomości i pogoda czytane przez pomocnika wracają po opłaceniu. Pomocnik nigdy nie mówi seniorowi o pieniądzach —
+          o zaległości dowiadujesz się Ty, mailem.</p>
+        </details>
+        <details>
+          <summary>Czy to podsłuch albo podglądanie?</summary>
+          <p>Nie. Zdalna pomoc jest zawsze widoczna na ekranie seniora, a na pomoc z daleka senior
+          sam wyraża zgodę przy pierwszym ustawieniu. Nie budujemy i nie reklamujemy ukrytej obserwacji.</p>
+        </details>
+        <details>
+          <summary>Co, jeśli AI się pomyli?</summary>
+          <p>AI to pomoc, nie wyrocznia — potrafi się mylić. Nie doradza w sprawach zdrowia.
+          Przypomnienie o leku to budzik.</p>
+        </details>
+        <p style="margin-top:18px"><a href="faq.html" class="btn btn-drugi">Wszystkie pytania</a></p>
+      </div>
+    </section>
+
+    <!-- ================= FORMULARZ ================= -->
+    <section id="kontakt">
+      <div class="kontener">
+        <h2>Zgłoś się, oddzwonimy</h2>
+        <p style="max-width:60ch">Zostaw kontakt — oddzwonimy albo odpiszemy, dobierzemy plan i ustalimy, jak przygotować tablet
+        dla Twojego rodzica. Zgłoszenie nie jest zamówieniem: nic nie płacisz i do niczego się nie zobowiązujesz.
+        Płatność ustalimy przy rozmowie; regulamin usługi dostaniesz przed zawarciem umowy.</p>
+
+        <form class="formularz" id="formularz-kontakt" novalidate>
+          <div class="pole">
+            <label for="imie">Imię <span class="wymagane" aria-hidden="true">*</span></label>
+            <input type="text" id="imie" name="name" autocomplete="given-name" maxlength="80" required aria-required="true" aria-describedby="imie-blad">
+            <div class="blad" id="imie-blad" role="alert"></div>
+          </div>
+          <div class="pole">
+            <label for="email">E-mail <span class="wymagane" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required aria-required="true" aria-describedby="email-blad">
+            <div class="blad" id="email-blad" role="alert"></div>
+          </div>
+          <div class="pole">
+            <label for="telefon">Telefon <span style="font-weight:400;color:var(--tekst-sub)">(opcjonalnie — jeśli wolisz, żebyśmy oddzwonili)</span></label>
+            <input type="tel" id="telefon" name="phone" autocomplete="tel" maxlength="30" aria-describedby="telefon-blad">
+            <div class="blad" id="telefon-blad" role="alert"></div>
+          </div>
+          <div class="pole">
+            <label for="plan">Który plan Cię interesuje?</label>
+            <select id="plan" name="plan">
+              <option value="z-opieka">Z opieką — 79 zł miesięcznie</option>
+              <option value="podstawowy">Podstawowy — 49 zł miesięcznie</option>
+              <option value="pelna-opieka">Pełna opieka — 129 zł miesięcznie</option>
+              <option value="nie-wiem">Nie wiem jeszcze — doradźcie</option>
+            </select>
+          </div>
+          <div class="pole">
+            <label for="tablet">Tablet</label>
+            <select id="tablet" name="tablet">
+              <option value="mam">Mam już tablet (Samsung Galaxy Tab A11+ 5G)</option>
+              <option value="kupie">Dopiero kupię (zamówię go na Wasz adres albo przyślę)</option>
+              <option value="nie-wiem">Nie wiem jeszcze, proszę o radę</option>
+            </select>
+          </div>
+          <div class="pole">
+            <label for="miasto">Miejscowość <span style="font-weight:400;color:var(--tekst-sub)">(opcjonalnie — jeśli chcesz zapytać o wizytę na miejscu)</span></label>
+            <input type="text" id="miasto" name="city" autocomplete="address-level2" maxlength="60" aria-describedby="miasto-blad">
+            <div class="blad" id="miasto-blad" role="alert"></div>
+          </div>
+          <div class="pole">
+            <label for="wiadomosc">Wiadomość <span style="font-weight:400;color:var(--tekst-sub)">(opcjonalnie, do 1000 znaków)</span></label>
+            <textarea id="wiadomosc" name="message" rows="4" maxlength="1000" aria-describedby="wiadomosc-blad"></textarea>
+            <div class="blad" id="wiadomosc-blad" role="alert"></div>
+          </div>
+          <!-- Pułapka na automaty: ukryta dla ludzi i czytników ekranu, ma zostać pusta. -->
+          <div class="pulapka" aria-hidden="true">
+            <label for="website">Strona internetowa (zostaw puste)</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" value="">
+          </div>
+          <div class="pole zgoda-pole">
+            <input type="checkbox" id="zgoda" name="consent" aria-describedby="zgoda-blad klauzula-rodo">
+            <label for="zgoda" style="font-weight:400">
+              Zgadzam się na kontakt mailowy lub telefoniczny w sprawie mojego zgłoszenia i przeczytałem/am
+              <a href="prywatnosc.html">informację o prywatności</a>. <span class="wymagane" aria-hidden="true">*</span>
+              <span class="blad" id="zgoda-blad" role="alert" style="display:block"></span>
+            </label>
+          </div>
+          <p class="klauzula" id="klauzula-rodo">
+            Administratorem Twoich danych jest <span data-cfg="firma.wlascicielka">Sylwia Furtak</span>, prowadząca działalność
+            pod firmą <span data-cfg="firma.nazwa">SYLWIA FURTAK</span>, <span data-cfg="firma.adres">ul. Jedności Narodowej 66/17, 50-258 Wrocław</span>.
+            Dane z formularza przetwarzamy tylko po to, żeby skontaktować się z Tobą w sprawie zgłoszenia.
+            Podanie imienia i e-maila jest dobrowolne, ale bez nich nie odpowiemy. Zgodę możesz wycofać w każdej chwili,
+            pisząc na <a data-cfg="kontakt.email" data-cfg-attr="href-mail" data-cfg-tekst href="mailto:kontakt@pomocnikrodziny.pl" style="display:inline">kontakt@pomocnikrodziny.pl</a>.
+            Odbiorcy danych, okres przechowywania i Twoje prawa: <a href="prywatnosc.html#formularz">polityka prywatności</a>.
+          </p>
+          <button type="submit" class="btn btn-glowny">Wyślij zgłoszenie</button>
+          <div class="komunikat-blad" id="formularz-blad" role="alert" hidden></div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= STOPKA ================= -->
+  <footer class="stopka">
+    <div class="kontener stopka-grid">
+      <div>
+        <div class="logo" style="margin-bottom:10px"><span data-cfg="marka">Pomocnik Rodziny</span></div>
+        <p style="color:var(--tekst-sub);max-width:40ch" data-cfg="haslo">Tablet, z którym Twój rodzic po prostu rozmawia. Ty masz spokój.</p>
+        <p>
+          <a data-cfg="kontakt.telefon" data-cfg-attr="href-tel" data-cfg-tekst href="#" style="color:var(--akcent);display:inline">telefon</a><br>
+          <a data-cfg="kontakt.email" data-cfg-attr="href-mail" data-cfg-tekst href="#" style="color:var(--akcent);display:inline">e-mail</a>
+        </p>
+        <p style="color:var(--tekst-sub);font-size:0.95rem">
+          <span data-cfg="firma.nazwa"></span> (<span data-cfg="firma.wlascicielka"></span>)<br>
+          <span data-cfg="firma.adres"></span><br>
+          NIP: <span data-cfg="firma.nip"></span> · REGON: <span data-cfg="firma.regon"></span><br>
+          <a data-cfg="firma.ceidg" data-cfg-attr="href" href="#" style="color:var(--tekst-sub);display:inline">Wpis w CEIDG</a>
+        </p>
+      </div>
+      <div>
+        <h4>Produkt</h4>
+        <a href="jak-to-dziala.html">Jak to działa</a>
+        <a href="cennik.html">Cennik</a>
+        <a href="faq.html">Pytania i odpowiedzi</a>
+        <a href="#pomoc">Zdalna pomoc</a>
+      </div>
+      <div>
+        <h4>Informacje</h4>
+        <a href="prywatnosc.html">Prywatność</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+    </div>
+    <div class="kontener">
+      <p class="drobne">
+        © <span data-rok>2026</span> <span data-cfg="marka">Pomocnik Rodziny</span>. Ceny brutto.
+        Sztuczna inteligencja może się mylić. Pomocnik nie jest urządzeniem medycznym ani alarmowym.
+      </p>
+    </div>
   </footer>
-</main>
+
+  <script src="dane-strony.js"></script>
+  <script src="strona.js"></script>
+  <script src="formularz.js"></script>
 </body>
 </html>

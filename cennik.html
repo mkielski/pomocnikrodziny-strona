@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pl" data-motyw>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cennik — Pomocnik Rodziny</title>
+  <meta name="description" content="Konfiguracja 349 zł jednorazowo, abonament 49, 79 lub 129 zł miesięcznie. Ceny na start, bez umowy na czas określony. Karta SIM nie jest konieczna. Co działa, gdy abonament nie jest opłacony.">
+  <link rel="stylesheet" href="styl.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+</head>
+<body>
+  <a class="skip-link" href="#tresc">Przejdź do treści</a>
+  <header class="top">
+    <div class="kontener">
+      <a class="logo" href="index.html"><svg class="znak" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="6" width="40" height="30" rx="7" fill="#a8431f"/><circle cx="16" cy="21" r="3.5" fill="#fff"/><circle cx="24" cy="21" r="3.5" fill="#fff"/><circle cx="32" cy="21" r="3.5" fill="#fff"/></svg><span data-cfg="marka">Pomocnik Rodziny</span></a>
+      <button class="menu-przycisk" aria-expanded="false" aria-controls="nawigacja">☰ Menu</button>
+      <nav class="nawigacja" id="nawigacja" aria-label="Główne">
+        <a href="jak-to-dziala.html">Jak to działa</a>
+        <a href="index.html#filary">Dlaczego</a>
+        <a href="index.html#pomoc">Zdalna pomoc</a>
+        <a href="cennik.html" aria-current="page">Cennik</a>
+        <a href="faq.html">Pytania</a>
+        <a href="index.html#kontakt" class="btn btn-glowny" style="padding:10px 18px;color:#fff">Zgłoś się</a>
+        <button class="motyw-przycisk" type="button" aria-label="Przełącz tryb">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="tresc">
+    <section>
+      <div class="kontener srodek">
+        <h1>Cennik — ceny na start</h1>
+        <p class="lead" style="color:var(--tekst-sub);max-width:56ch;margin:0 auto">Ceny brutto. Raz konfiguracja, potem abonament miesięczny. Abonament jest bez umowy na czas określony — możesz zrezygnować w każdej chwili.
+        Płatność ustalimy przy rozmowie; regulamin usługi dostaniesz przed zawarciem umowy.</p>
+      </div>
+    </section>
+
+    <section class="sekcja-tlo">
+      <div class="kontener">
+        <h2>Na start, jednorazowo</h2>
+        <div class="tabela-wrap">
+          <table class="ceny">
+            <thead>
+              <tr><th scope="col">Pozycja</th><th scope="col">Co obejmuje</th><th scope="col">Cena brutto</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Konfiguracja</th><td>Przygotowanie tabletu, rozmowa z rodziną (ok. 30 minut), ustawienie pod seniora, test, wysyłka kurierem i dwa telefony wdrożeniowe w pierwszym miesiącu.</td><td class="kwota"><span data-cfg="cennik.konfiguracja">349</span> zł</td></tr>
+              <tr><th scope="row">Tablet</th><td>Kupujesz go sam: Samsung Galaxy Tab A11+ 5G, jedyny model, który obsługujemy (najlepiej z etui). Wysyłasz go do nas albo zamawiasz ze sklepu na nasz adres. Tabletów nie sprzedajemy.</td><td class="kwota">0 zł</td></tr>
+              <tr><th scope="row">Wizyta na miejscu</th><td>Ustawienie tabletu u seniora i pokazanie, jak działa. Wizyta na miejscu: zapytaj w zgłoszeniu, czy dojedziemy.</td><td class="kwota"><span data-cfg="cennik.wizyta">+200</span> zł i dojazd</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--tekst-sub)">Na start płacisz nam więc tylko za konfigurację, a tablet kupujesz w dowolnym sklepie.
+        Każdy tablet przechodzi przez nas: konfigurujemy go i wysyłamy kurierem albo ustawiamy na miejscu.</p>
+        <p><strong>Karta SIM nie jest konieczna.</strong> Rozmowy z rodziną przez aplikację działają przez Wi‑Fi.
+        Kartę SIM potrzebujesz tylko wtedy, gdy rodzic ma dzwonić na zwykłe numery telefonów i wysyłać SMS-y;
+        kupujesz ją wtedy u wybranego operatora i płacisz mu bezpośrednio. Do rozmowy z pomocnikiem potrzebny jest internet:
+        Wi‑Fi w domu albo karta SIM z internetem.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="kontener">
+        <h2>Abonament, miesięcznie</h2>
+        <div class="cennik-3" style="margin-top:12px">
+          <div class="karta plan">
+            <h3>Podstawowy</h3>
+            <p class="cena"><span data-cfg="cennik.planPodstawowy">49</span> zł <small>/ miesiąc</small></p>
+            <p class="cena-opis">Rodzina zmienia kontakty i ustawienia sama na tablecie.</p>
+            <ul>
+              <li>Rozmowa z pomocnikiem w rozsądnym dziennym limicie</li>
+              <li>Aktualizacje i poprawki</li>
+              <li>Pomoc mailowa, odpowiedź do 2 dni roboczych</li>
+              <li>1 opiekun z dostępem</li>
+            </ul>
+            <a href="index.html?plan=podstawowy#kontakt" class="btn btn-drugi">Pytam o Podstawowy</a>
+          </div>
+          <div class="karta plan wyrozniony">
+            <span class="wstazka">Polecany</span>
+            <h3>Z opieką</h3>
+            <p class="cena"><span data-cfg="cennik.planZOpieka">79</span> zł <small>/ miesiąc</small></p>
+            <p class="cena-opis">Zmiany robimy my, na Twoją prośbę.</p>
+            <ul>
+              <li>Wszystko z planu Podstawowego</li>
+              <li>Kontakty, przypomnienia i ustawienia zmieniamy zdalnie</li>
+              <li>Telefon w godzinach pracy, odpowiedź w ciągu 24 godzin</li>
+              <li>Comiesięczny przegląd tabletu</li>
+              <li>2 opiekunów</li>
+            </ul>
+            <a href="index.html?plan=z-opieka#kontakt" class="btn btn-glowny">Pytam o Z opieką</a>
+          </div>
+          <div class="karta plan">
+            <h3>Pełna opieka</h3>
+            <p class="cena"><span data-cfg="cennik.planPelna">129</span> zł <small>/ miesiąc</small></p>
+            <p class="cena-opis">Jesteśmy pod ręką także wieczorem.</p>
+            <ul>
+              <li>Wszystko z planu Z opieką</li>
+              <li>Odpowiedź tego samego dnia, także wieczorem i w weekend</li>
+              <li>Rozmowa z rodziną co kwartał i dostrajanie pomocnika</li>
+              <li>Tablet zastępczy przy awarii</li>
+              <li>Do 4 opiekunów</li>
+            </ul>
+            <a href="index.html?plan=pelna-opieka#kontakt" class="btn btn-drugi">Pytam o Pełną opiekę</a>
+          </div>
+        </div>
+        <p style="margin-top:22px;color:var(--tekst-sub)">Plany różnią się tym, ile pracy bierzemy na siebie — nie tym, co potrafi sam tablet.
+        W każdym planie możesz wybrać głos pomocnika (dwa damskie i dwa męskie, bez dopłaty).</p>
+      </div>
+    </section>
+
+    <section class="sekcja-tlo" id="nieoplacony">
+      <div class="kontener">
+        <h2>Co się dzieje, gdy abonament nie jest opłacony</h2>
+        <p style="max-width:62ch">Mówimy to wprost, bo to ważne: <strong>tablet nie staje się bezużyteczny i zawsze dalej dzwoni.</strong></p>
+        <div class="siatka siatka-2" style="margin-top:12px">
+          <div class="karta">
+            <h3>Działa zawsze</h3>
+            <ul>
+              <li>Dzwonienie do bliskich — głosem i przyciskami — oraz odbieranie połączeń.</li>
+              <li>Zapisane przypomnienia (działają na tablecie, bez internetu i bez AI).</li>
+              <li>Krótka, uproszczona rozmowa z pomocnikiem, z dziennym limitem.</li>
+            </ul>
+            <p style="margin-bottom:0">Dzwonienie działa bez sztucznej inteligencji i nie wyłączamy go z powodu zaległości. Jeśli rodzic ma kartę SIM, jej rachunek to sprawa Twojego operatora.</p>
+          </div>
+          <div class="karta">
+            <h3>Wraca po opłaceniu</h3>
+            <ul>
+              <li>Pełna rozmowa z pomocnikiem.</li>
+              <li>Poczta i wiadomości.</li>
+              <li>Pogoda i wiadomości czytane przez pomocnika.</li>
+              <li>Nowe wersje programu (w tym czasie nie są pobierane).</li>
+              <li>Pomoc zdalna w ramach planu.</li>
+            </ul>
+            <p style="margin-bottom:0">Po opłaceniu funkcje wracają zwykle w ciągu kilku godzin, bez dotykania tabletu.</p>
+          </div>
+        </div>
+        <div class="zgoda" style="margin-top:20px">
+          <h3>Senior nie słyszy o pieniądzach</h3>
+          <p style="margin-bottom:0">Pomocnik nigdy nie mówi seniorowi o płatnościach ani o zaległości. O zaległości
+          informujemy wyłącznie opiekuna — mailem.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="kontener">
+        <h2>Zasady, które warto znać</h2>
+        <ul>
+          <li><strong>Rezygnacja w każdej chwili.</strong> Abonament jest bez umowy na czas określony.</li>
+          <li><strong>Prawo odstąpienia.</strong> Jako konsument masz ustawowe prawo odstąpić od umowy zawartej na odległość w ciągu 14 dni.
+          Zasady rozliczenia konfiguracji wykonanej przed upływem tego czasu opisze regulamin usługi.</li>
+          <li><strong>Płatność i regulamin.</strong> Płatność ustalimy przy rozmowie; regulamin usługi dostaniesz przed zawarciem umowy.
+          Zgłoszenie przez formularz nic nie kosztuje i do niczego nie zobowiązuje.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="srodek sekcja-tlo">
+      <div class="kontener">
+        <h2>Masz pytania o cenę?</h2>
+        <p style="color:var(--tekst-sub)">Napisz albo zadzwoń — pomożemy dobrać plan.</p>
+        <div class="btn-grupa"><a class="btn btn-glowny" href="index.html#kontakt">Zgłoś się, oddzwonimy</a><a class="btn btn-drugi" data-cfg="kontakt.telefon" data-cfg-attr="href-tel" data-cfg-tekst href="#">Zadzwoń</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="stopka">
+    <div class="kontener"><p class="drobne">© <span data-rok>2026</span> <span data-cfg="marka">Pomocnik Rodziny</span> · Ceny brutto. AI może się mylić; Pomocnik nie jest urządzeniem medycznym ani alarmowym. <a href="prywatnosc.html">Prywatność</a> · <a href="index.html">Strona główna</a></p></div>
+  </footer>
+
+  <script src="dane-strony.js"></script>
+  <script src="strona.js"></script>
+</body>
+</html>

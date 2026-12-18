@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl" data-motyw>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dziękujemy — Pomocnik Rodziny</title>
+  <meta name="description" content="Dziękujemy za zgłoszenie. Oto co dzieje się dalej.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="styl.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+</head>
+<body>
+  <a class="skip-link" href="#tresc">Przejdź do treści</a>
+  <header class="top">
+    <div class="kontener">
+      <a class="logo" href="index.html"><svg class="znak" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="6" width="40" height="30" rx="7" fill="#a8431f"/><circle cx="16" cy="21" r="3.5" fill="#fff"/><circle cx="24" cy="21" r="3.5" fill="#fff"/><circle cx="32" cy="21" r="3.5" fill="#fff"/></svg><span data-cfg="marka">Pomocnik Rodziny</span></a>
+      <button class="menu-przycisk" aria-expanded="false" aria-controls="nawigacja">☰ Menu</button>
+      <nav class="nawigacja" id="nawigacja" aria-label="Główne">
+        <a href="index.html">Strona główna</a>
+        <button class="motyw-przycisk" type="button" aria-label="Przełącz tryb">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="tresc">
+    <section>
+      <div class="kontener" style="max-width:720px">
+        <div class="komunikat-sukces">
+          <h1 style="margin-top:0">Dziękujemy!</h1>
+          <p>Mamy Twoje zgłoszenie —
+          <span data-cfg="kontakt.godziny">odpowiadamy w ciągu 24 godzin</span>. Odezwiemy się mailem albo telefonicznie.</p>
+        </div>
+
+        <h2 style="margin-top:36px">Co dalej?</h2>
+        <ol>
+          <li><strong>Krótka rozmowa.</strong> Oddzwonimy, dopytamy o rodzica i pomożemy dobrać plan (ok. 30 minut).</li>
+          <li><strong>Płatność i regulamin.</strong> Płatność ustalimy przy rozmowie; regulamin usługi dostaniesz przed zawarciem umowy. Samo zgłoszenie nic nie kosztuje.</li>
+          <li><strong>Przygotowanie tabletu.</strong> Konfigurujemy go pod rodzica i wysyłamy kurierem albo ustawiamy na miejscu.</li>
+          <li><strong>Pierwsze uruchomienie.</strong> Przewodnik „Pierwsze ustawienie” i „dopasowanie” robicie razem z seniorem. Senior sam potwierdza, co pomocnik zapamiętuje i czy zgadza się na pomoc z daleka.</li>
+        </ol>
+
+        <p>W pilnej sprawie napisz lub zadzwoń:
+          <a data-cfg="kontakt.email" data-cfg-attr="href-mail" data-cfg-tekst href="#" style="display:inline">e-mail</a> ·
+          <a data-cfg="kontakt.telefon" data-cfg-attr="href-tel" data-cfg-tekst href="#" style="display:inline">telefon</a>.
+        </p>
+
+        <div class="btn-grupa" style="margin-top:20px">
+          <a class="btn btn-glowny" href="index.html">Wróć na stronę główną</a>
+          <a class="btn btn-drugi" href="jak-to-dziala.html">Jeszcze raz: jak to działa</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="stopka">
+    <div class="kontener"><p class="drobne">© <span data-rok>2026</span> <span data-cfg="marka">Pomocnik Rodziny</span> · Ceny brutto. AI może się mylić; Pomocnik nie jest urządzeniem medycznym ani alarmowym. <a href="prywatnosc.html">Prywatność</a> · <a href="index.html">Strona główna</a></p></div>
+  </footer>
+
+  <script src="dane-strony.js"></script>
+  <script src="strona.js"></script>
+</body>
+</html>
