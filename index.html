@@ -6,6 +6,7 @@
   <title>Pomocnik Rodziny — tablet, z którym Twój rodzic po prostu rozmawia</title>
   <meta name="description" content="Tablet dla starszej osoby, z którym się rozmawia. Przygotowujemy go pod konkretnego seniora i opiekujemy się nim na odległość. Konfiguracja 349 zł, abonament od 49 zł miesięcznie.">
   <link rel="stylesheet" href="styl.css">
+  <script src="ruch.js"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
 </head>
 <body>
@@ -29,7 +30,7 @@
         <a href="#pomoc">Zdalna pomoc</a>
         <a href="cennik.html">Cennik</a>
         <a href="faq.html">Pytania</a>
-        <a href="#kontakt" class="btn btn-glowny" style="padding:10px 18px;color:#fff">Zgłoś się</a>
+        <a href="#kontakt" class="btn btn-glowny" style="padding:10px 18px;color:#fff" data-ruch="nav-zglos">Zgłoś się</a>
         <button class="motyw-przycisk" type="button" aria-label="Przełącz tryb">☾</button>
       </nav>
     </div>
@@ -38,20 +39,30 @@
   <main id="tresc">
 
     <!-- ================= HERO ================= -->
-    <section class="hero">
+    <section class="hero" data-ruch-sekcja="hero">
       <div class="kontener hero-grid">
         <div>
           <p class="nad">Tablet dla rodzica · rozmowa głosem</p>
-          <h1>Rodzic, który sam zadzwoni i z kimś pogada.</h1>
-          <p class="lead">
+          <h1 data-wariant="tytul">Rodzic, który sam zadzwoni i z kimś pogada.</h1>
+          <p class="lead" data-wariant="podtytul">
             <strong data-cfg="marka">Pomocnik Rodziny</strong> to tablet, z którym Twój rodzic po prostu <strong>rozmawia</strong>.
             Naciska jeden przycisk, mówi na głos — a pomocnik, czyli asystent AI, dzwoni do bliskich, przypomina o porze leku
             (jak budzik), czyta pogodę i wiadomości. My przygotowujemy tablet pod konkretnego człowieka
             i opiekujemy się nim na odległość. Zdalna pomoc jest zawsze <strong>widoczna na ekranie seniora</strong>.
           </p>
+          <!-- Test A/B (ruch.js, README.md „Ruch i testy A/B”): teksty wariantu B. Podgląd: index.html?wariant=B -->
+          <template id="wariant-b">
+            <h1 data-wariant="tytul">Tablet, którego rodzic nie musi się uczyć. Wystarczy mówić.</h1>
+            <p data-wariant="podtytul">
+              Rodzic naciska jeden przycisk i mówi na głos: „Zadzwoń do Ani”, „Jaka jest pogoda?”.
+              Pomocnik, czyli asystent AI, dzwoni do bliskich, przypomina o porze leku (jak budzik)
+              i czyta wiadomości. Tablet przychodzi <strong>gotowy, ustawiony pod Twojego rodzica</strong>, a my opiekujemy się nim
+              na odległość. Zdalna pomoc jest zawsze <strong>widoczna na ekranie seniora</strong>.
+            </p>
+          </template>
           <div class="btn-grupa">
-            <a class="btn btn-glowny" href="#kontakt">Zgłoś się, oddzwonimy</a>
-            <a class="btn btn-drugi" href="jak-to-dziala.html">Zobacz, jak działa</a>
+            <a class="btn btn-glowny" href="#kontakt" data-ruch="hero-zglos">Zgłoś się, oddzwonimy</a>
+            <a class="btn btn-drugi" href="jak-to-dziala.html" data-ruch="hero-jak">Zobacz, jak działa</a>
           </div>
           <p style="margin-top:18px;color:var(--tekst-sub);font-size:1rem">
             Ceny na start: konfiguracja <strong><span data-cfg="cennik.konfiguracja">349</span> zł</strong> jednorazowo · abonament od
@@ -73,7 +84,7 @@
     </section>
 
     <!-- ================= JAK TO DZIAŁA (senior mówi → dzieje się) ================= -->
-    <section class="sekcja-tlo" id="jak">
+    <section class="sekcja-tlo" id="jak" data-ruch-sekcja="jak">
       <div class="kontener">
         <h2>Senior mówi — dzieje się.</h2>
         <p style="color:var(--tekst-sub);max-width:60ch">
@@ -88,12 +99,12 @@
           <div class="krok"><span class="mowi">„Poczytaj wiadomości”</span><span class="dzieje">Czyta wiadomości i listy od rodziny na głos.</span></div>
           <div class="krok"><span class="mowi">„Co to jest…?”</span><span class="dzieje">Odpowiada na pytania. Czasem może się pomylić — to pomoc, nie wyrocznia.</span></div>
         </div>
-        <p style="margin-top:24px"><a href="jak-to-dziala.html" class="btn btn-drugi">Pełny opis działania</a></p>
+        <p style="margin-top:24px"><a href="jak-to-dziala.html" class="btn btn-drugi" data-ruch="jak-wiecej">Pełny opis działania</a></p>
       </div>
     </section>
 
     <!-- ================= CZTERY FILARY ================= -->
-    <section id="filary">
+    <section id="filary" data-ruch-sekcja="filary">
       <div class="kontener">
         <h2>Cztery rzeczy, które dostajesz</h2>
         <div class="siatka siatka-2" style="margin-top:12px">
@@ -153,7 +164,7 @@
     </section>
 
     <!-- ================= ZDALNA POMOC (JAWNA) ================= -->
-    <section id="pomoc">
+    <section id="pomoc" data-ruch-sekcja="pomoc">
       <div class="kontener">
         <h2>Zdalna pomoc — widoczna, nie ukryta</h2>
         <p style="max-width:62ch">
@@ -176,7 +187,7 @@
     </section>
 
     <!-- ================= DOSTĘPNOŚĆ / DOPASOWANIE ================= -->
-    <section class="sekcja-tlo">
+    <section class="sekcja-tlo" data-ruch-sekcja="dopasowanie">
       <div class="kontener">
         <h2>Dopasowane do tego, jak rodzic widzi, słyszy i dotyka</h2>
         <p style="max-width:62ch">Przy pierwszym uruchomieniu robimy z seniorem krótkie <strong>dopasowanie</strong> —
@@ -202,7 +213,7 @@
     </section>
 
     <!-- ================= BEZPIECZEŃSTWO I PRYWATNOŚĆ ================= -->
-    <section id="prywatnosc-skrot">
+    <section id="prywatnosc-skrot" data-ruch-sekcja="prywatnosc-skrot">
       <div class="kontener">
         <h2>Bezpieczeństwo i prywatność</h2>
         <div class="siatka siatka-2" style="margin-top:12px">
@@ -211,7 +222,7 @@
             <p>Kontakty, przypomnienia i notatki są <strong>na tablecie</strong>. Treści rozmów nie zapisujemy
             na naszym serwerze. Nasz serwer w Unii Europejskiej trzyma dane klienta, stan abonamentu
             i stan techniczny tabletu — bez treści rozmów.</p>
-            <p style="margin-bottom:0"><a href="prywatnosc.html">Czytaj o prywatności →</a></p>
+            <p style="margin-bottom:0"><a href="prywatnosc.html" data-ruch="prywatnosc-wiecej">Czytaj o prywatności →</a></p>
           </div>
           <div class="karta">
             <h3>AI pomaga, ale nie jest wyrocznią</h3>
@@ -224,7 +235,7 @@
     </section>
 
     <!-- ================= CENNIK ================= -->
-    <section class="sekcja-tlo" id="cennik">
+    <section class="sekcja-tlo" id="cennik" data-ruch-sekcja="cennik">
       <div class="kontener">
         <h2 class="srodek">Prosty cennik — ceny na start</h2>
         <p class="srodek" style="color:var(--tekst-sub)">Ceny brutto. Raz konfiguracja, potem abonament miesięczny — bez umowy na czas określony, zrezygnujesz w każdej chwili.
@@ -251,7 +262,7 @@
               <li>Pomoc mailowa, odpowiedź do 2 dni roboczych</li>
               <li>1 opiekun z dostępem</li>
             </ul>
-            <a href="#kontakt" class="btn btn-drugi" data-plan="podstawowy">Pytam o Podstawowy</a>
+            <a href="#kontakt" class="btn btn-drugi" data-plan="podstawowy" data-ruch="cennik-podstawowy">Pytam o Podstawowy</a>
           </div>
           <div class="karta plan wyrozniony">
             <span class="wstazka">Polecany</span>
@@ -265,7 +276,7 @@
               <li>Comiesięczny przegląd tabletu</li>
               <li>2 opiekunów</li>
             </ul>
-            <a href="#kontakt" class="btn btn-glowny" data-plan="z-opieka">Pytam o Z opieką</a>
+            <a href="#kontakt" class="btn btn-glowny" data-plan="z-opieka" data-ruch="cennik-z-opieka">Pytam o Z opieką</a>
           </div>
           <div class="karta plan">
             <h3>Pełna opieka</h3>
@@ -278,18 +289,18 @@
               <li>Tablet zastępczy przy awarii</li>
               <li>Do 4 opiekunów</li>
             </ul>
-            <a href="#kontakt" class="btn btn-drugi" data-plan="pelna-opieka">Pytam o Pełną opiekę</a>
+            <a href="#kontakt" class="btn btn-drugi" data-plan="pelna-opieka" data-ruch="cennik-pelna-opieka">Pytam o Pełną opiekę</a>
           </div>
         </div>
         <p class="srodek" style="margin-top:22px;color:var(--tekst-sub);font-size:0.95rem">
           Gdy abonament nie jest opłacony, tablet <strong>zawsze dalej dzwoni</strong> i działają zapisane przypomnienia. Szczegóły w cenniku.
         </p>
-        <p class="srodek"><a href="cennik.html">Pełny cennik i szczegóły →</a></p>
+        <p class="srodek"><a href="cennik.html" data-ruch="cennik-wiecej">Pełny cennik i szczegóły →</a></p>
       </div>
     </section>
 
     <!-- ================= FAQ (skrót) ================= -->
-    <section class="faq" id="faq">
+    <section class="faq" id="faq" data-ruch-sekcja="faq">
       <div class="kontener">
         <h2>Najczęstsze pytania</h2>
         <details>
@@ -313,12 +324,12 @@
           <p>AI to pomoc, nie wyrocznia — potrafi się mylić. Nie doradza w sprawach zdrowia.
           Przypomnienie o leku to budzik.</p>
         </details>
-        <p style="margin-top:18px"><a href="faq.html" class="btn btn-drugi">Wszystkie pytania</a></p>
+        <p style="margin-top:18px"><a href="faq.html" class="btn btn-drugi" data-ruch="faq-wszystkie">Wszystkie pytania</a></p>
       </div>
     </section>
 
     <!-- ================= FORMULARZ ================= -->
-    <section id="kontakt">
+    <section id="kontakt" data-ruch-sekcja="kontakt">
       <div class="kontener">
         <h2>Zgłoś się, oddzwonimy</h2>
         <p style="max-width:60ch">Zostaw kontakt — oddzwonimy albo odpiszemy, dobierzemy plan i ustalimy, jak przygotować tablet
@@ -398,7 +409,7 @@
   </main>
 
   <!-- ================= STOPKA ================= -->
-  <footer class="stopka">
+  <footer class="stopka" data-ruch-sekcja="footer">
     <div class="kontener stopka-grid">
       <div>
         <div class="logo" style="margin-bottom:10px"><span data-cfg="marka">Pomocnik Rodziny</span></div>

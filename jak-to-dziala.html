@@ -6,6 +6,7 @@
   <title>Jak działa Pomocnik Rodziny — od zgłoszenia do rozmowy</title>
   <meta name="description" content="Zgłaszasz się, my przygotowujemy tablet pod konkretnego seniora, a rodzic naciska „Mów” i rozmawia. Pierwsze ustawienie, dopasowanie i zdalna pomoc widoczna na ekranie.">
   <link rel="stylesheet" href="styl.css">
+  <script src="ruch.js"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
 </head>
 <body>
@@ -20,7 +21,7 @@
         <a href="index.html#pomoc">Zdalna pomoc</a>
         <a href="cennik.html">Cennik</a>
         <a href="faq.html">Pytania</a>
-        <a href="index.html#kontakt" class="btn btn-glowny" style="padding:10px 18px;color:#fff">Zgłoś się</a>
+        <a href="index.html#kontakt" class="btn btn-glowny" style="padding:10px 18px;color:#fff" data-ruch="nav-zglos">Zgłoś się</a>
         <button class="motyw-przycisk" type="button" aria-label="Przełącz tryb">☾</button>
       </nav>
     </div>
@@ -102,7 +103,7 @@
     <section class="srodek sekcja-tlo">
       <div class="kontener">
         <h2>Gotowy, żeby pomóc rodzicowi?</h2>
-        <div class="btn-grupa"><a class="btn btn-glowny" href="index.html#kontakt">Zgłoś się, oddzwonimy</a><a class="btn btn-drugi" href="cennik.html">Zobacz cennik</a></div>
+        <div class="btn-grupa"><a class="btn btn-glowny" href="index.html#kontakt" data-ruch="jak-zglos">Zgłoś się, oddzwonimy</a><a class="btn btn-drugi" href="cennik.html" data-ruch="jak-cennik">Zobacz cennik</a></div>
       </div>
     </section>
   </main>

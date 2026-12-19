@@ -7,6 +7,7 @@
 
    Ceny: zatwierdzone 13.12.2026, brutto, w złotych („ceny na start”).
    Wydanie 1 (18.12.2026): bez płatności online i bez regulaminu na stronie.
+   Wydanie 2 (19.12.2026): licznik ruchu i test A/B (ruch.js), polityka prywatności w wersji 2.
    ========================================================================= */
 
 const DANE_STRONY = {
@@ -41,6 +42,12 @@ const DANE_STRONY = {
     planPodstawowy: "49",           // zł / mies.
     planZOpieka: "79",
     planPelna: "129",
+  },
+
+  /* --- Polityka prywatności: numer i data wersji (prywatnosc.html, stopka tej strony) --- */
+  polityka: {
+    wersja: "2",                    // wersja 2: licznik odwiedzin, ścieżka wizyty, narzędzia tylko za zgodą
+    data: "19.12.2026",
   },
 
   /* --- Linki prawne --- */

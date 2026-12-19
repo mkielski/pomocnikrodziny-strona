@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prywatność — Pomocnik Rodziny</title>
-  <meta name="description" content="Jak przetwarzamy dane z formularza zgłoszenia i z usługi na tablecie: administrator, odbiorcy, okres przechowywania, Twoje prawa. Wersja 1, 18.12.2026.">
+  <meta name="description" content="Jak przetwarzamy dane z formularza zgłoszenia, z licznika odwiedzin strony i z usługi na tablecie: administrator, odbiorcy, okres przechowywania, Twoje prawa. Wersja 2, 19.12.2026.">
   <link rel="stylesheet" href="styl.css">
+  <script src="ruch.js"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
 </head>
 <body>
@@ -18,7 +19,7 @@
         <a href="jak-to-dziala.html">Jak to działa</a>
         <a href="cennik.html">Cennik</a>
         <a href="faq.html">Pytania</a>
-        <a href="index.html#kontakt" class="btn btn-glowny" style="padding:10px 18px;color:#fff">Zgłoś się</a>
+        <a href="index.html#kontakt" class="btn btn-glowny" style="padding:10px 18px;color:#fff" data-ruch="nav-zglos">Zgłoś się</a>
         <button class="motyw-przycisk" type="button" aria-label="Przełącz tryb">☾</button>
       </nav>
     </div>
@@ -28,12 +29,13 @@
     <section>
       <div class="kontener" style="max-width:780px">
         <h1>Prywatność i dane</h1>
-        <p class="wersja-dokumentu">Wersja 1, 18.12.2026</p>
+        <p class="wersja-dokumentu">Wersja <span data-cfg="polityka.wersja">2</span>, <span data-cfg="polityka.data">19.12.2026</span></p>
 
         <h2>W skrócie</h2>
         <ul>
           <li><strong>Formularz zgłoszenia</strong> wysyła dane na nasz serwer w Polsce. Używamy ich tylko do kontaktu w sprawie zgłoszenia.</li>
-          <li><strong>Strona nie używa plików cookie</strong>, narzędzi analitycznych ani reklamowych.</li>
+          <li><strong>Odwiedziny strony liczymy sami</strong>, na naszym serwerze, bez cookies i bez adresu IP. Każdy może wyłączyć zapis swojej ścieżki po stronie.</li>
+          <li><strong>Narzędzia zewnętrzne</strong> (np. Google Analytics, piksel Mety) mogą działać tylko za Twoją zgodą. Dziś żadne nie jest włączone.</li>
           <li><strong>Na tablecie seniora</strong> leżą kontakty, przypomnienia i notatki.</li>
           <li><strong>Treści rozmów</strong> z pomocnikiem nie zapisujemy na naszym serwerze.</li>
           <li><strong>Zdalna pomoc</strong> jest zawsze widoczna na ekranie seniora. To dotyczy też kamery tabletu.</li>
@@ -65,13 +67,57 @@
         <p>Nie sprzedajemy danych i nie przekazujemy ich do celów reklamowych.</p>
         <p><strong>Jak długo:</strong> do 12 miesięcy od naszego ostatniego kontaktu w sprawie zgłoszenia. Jeśli zawrzemy umowę, dane stają się danymi klienta
         i przechowujemy je przez czas trwania umowy, a potem tak długo, jak wymagają tego przepisy albo dochodzenie roszczeń.</p>
+        <p><strong>Znaczniki linku:</strong> jeśli na stronę prowadził link naszej reklamy, posta albo maila, razem ze zgłoszeniem wysyłamy
+        jego znaczniki (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_content</code>, <code>utm_term</code>).
+        Serwer dolicza je do dziennych sum zgłoszeń dla danej kampanii i reklamy. Nie zapisuje ich przy Twoim zgłoszeniu ani w wiadomości o nim.</p>
         <p><strong>Adres IP:</strong> gdy wysyłasz formularz, nasz serwer widzi adres IP Twojego urządzenia. Używamy go tylko do ochrony przed nadużyciami,
         np. do ograniczenia liczby zgłoszeń wysyłanych w krótkim czasie.</p>
 
         <h2>Ta strona internetowa</h2>
-        <p>Strona nie używa plików cookie ani narzędzi analitycznych i nie ładuje skryptów z innych serwisów. W Twojej przeglądarce zapisujemy tylko
-        wybór trybu jasnego albo ciemnego. Stronę udostępnia usługa GitHub Pages (GitHub); jak każdy serwer stron może ona zapisywać techniczne dane
+        <p>Stronę udostępnia usługa GitHub Pages (GitHub); jak każdy serwer stron może ona zapisywać techniczne dane
         odwiedzin, np. adres IP.</p>
+
+        <h3 id="licznik">Licznik odwiedzin</h3>
+        <p>Chcemy wiedzieć, ile osób odwiedza stronę, czego szukają i gdzie rezygnują. Odwiedziny liczymy sami, na naszym serwerze;
+        nie używamy do tego zewnętrznych narzędzi analitycznych.</p>
+        <p><strong>Sumy na dzień.</strong> Licznik zapisuje: wejścia na stronę, otwarte podstrony, kliknięcia w nazwane miejsca
+        (np. przycisk „Zgłoś się”), do których części strony głównej ktoś doszedł, otwarte pytania, wybór planu, kolejne kroki formularza
+        i wysłane zgłoszenia, rodzaj urządzenia (telefon, tablet albo komputer, ustalony z szerokości okna, nie z danych przeglądarki)
+        i źródło wejścia (<code>utm_source</code> z adresu albo sama nazwa strony, z której przyszło wejście). Działa bez cookies,
+        bez zapisu w pamięci przeglądarki i bez adresu IP, a same sumy nie wskazują osoby. Sumy przechowujemy do 400 dni.</p>
+        <p><strong>Przebieg wizyty.</strong> Oprócz sum zapisujemy przebieg pojedynczej wizyty, żeby zrozumieć, jak ludzie poruszają się
+        po stronie: gdzie zaczynają, co otwierają, w jakiej kolejności i w którym miejscu kończą. Strona losuje identyfikator wizyty
+        przy każdym otwarciu podstrony i trzyma go wyłącznie w pamięci otwartej karty: nie zapisuje go w cookies ani w pamięci przeglądarki,
+        więc przejście na inną podstronę, przeładowanie albo zamknięcie karty zaczyna nowy przebieg, niepowiązany z poprzednim.
+        Zapisujemy kolejne zdarzenia z czasem od początku wizyty, adres podstrony (bez znaków po „?” i „#”), rodzaj urządzenia
+        i źródło wejścia. Nie zapisujemy adresu IP, danych przeglądarki (user agenta) ani treści wpisanej w pola formularza,
+        a przeglądarki zautomatyzowane (boty) nie wysyłają przebiegu w ogóle.</p>
+        <p>Podstawą jest nasz uzasadniony interes w ulepszaniu strony (art. 6 ust. 1 lit. f RODO). Przebieg wizyty przechowujemy 90 dni
+        od jej rozpoczęcia i usuwamy automatycznie. Przebiegi widzi wyłącznie administrator; nie trafiają do żadnych zewnętrznych narzędzi
+        ani platform reklamowych. Adres IP nasz serwer widzi tylko chwilowo, żeby ograniczyć liczbę zapytań z jednego adresu; nie zapisuje go.</p>
+        <p><strong>Jak wyłączyć zapis ścieżki.</strong> Przebiegu wizyty nie zapisujemy, gdy (a) Twoja przeglądarka wysyła sygnał
+        Global Privacy Control (<code>Sec-GPC: 1</code>), który uznajemy za sprzeciw bez żadnych dodatkowych czynności, albo (b) w „Ustawieniach cookies”
+        w stopce zaznaczysz „Nie zapisuj mojej ścieżki po stronie”. Ten wybór zapamiętujemy tylko na Twoim urządzeniu, w pamięci przeglądarki,
+        i nie wysyłamy go do nas; można go cofnąć w tym samym miejscu. W obu przypadkach nadal liczymy odwiedziny w sumach na dzień,
+        które nie wskazują osoby. Przebiegów nie umiemy przypisać do osoby, więc wygasają po 90 dniach.</p>
+        <p><strong>Znaczniki linku.</strong> Linki naszych reklam, postów i maili mają znaczniki <code>utm_*</code> (skąd jest wejście, rodzaj wejścia,
+        kampania, reklama). Przeglądarka trzyma je tylko w adresie i w pamięci otwartej strony, bez cookies; gdy przechodzisz na inną naszą podstronę,
+        strona przenosi je w adresie tej podstrony. Licznik zapisuje z nich <code>utm_source</code>.</p>
+        <p><strong>Dwie wersje strony głównej.</strong> Czasem sprawdzamy, która wersja strony głównej (np. inny nagłówek) jest jaśniejsza.
+        Wersję losuje Twoja przeglądarka przy wejściu i trzyma ją tylko w pamięci otwartej strony, bez cookies. Do sum na dzień dopisujemy,
+        którą wersję pokazano i czy po niej ktoś został dłużej, zaczął wypełniać formularz albo wysłał zgłoszenie, bez identyfikatora wizyty.</p>
+
+        <h3 id="cookies">Cookies i narzędzia zewnętrzne</h3>
+        <p>Bez Twojej zgody nie używamy cookies analitycznych ani reklamowych. W pamięci przeglądarki zapisujemy tylko Twoje ustawienia:
+        tryb jasny albo ciemny, wybór „Nie zapisuj mojej ścieżki po stronie”, a na urządzeniach naszego zespołu znacznik, że ich odwiedzin nie liczymy.
+        Te ustawienia zostają na urządzeniu i nie są do nas wysyłane. Są konieczne do wykonania Twojej prośby, dlatego nie pytamy o zgodę na nie
+        (art. 399 ust. 3 Prawa komunikacji elektronicznej).</p>
+        <p>Narzędzia zewnętrzne (Google Analytics, Google Ads, piksel Mety, Microsoft Clarity) mogą działać na stronie wyłącznie za Twoją zgodą,
+        wyrażoną w pasku cookies (kategorie „Analityka” i „Marketing”). Do czasu wyboru żadne z nich się nie wczytuje. Dziś żadne z nich
+        nie jest włączone, więc pasek się nie pokazuje. Zanim któreś włączymy, zaktualizujemy tę politykę (kto dostaje dane, w jakim celu
+        i czy trafiają poza Unię Europejską) i zapytamy o zgodę.</p>
+        <p>W stopce jest link „Ustawienia cookies”. Jeśli zapiszesz wybór kategorii, zapamiętujemy go w ciasteczku <code>pomocnik-zgoda</code>
+        na 12 miesięcy. Wybór możesz zmienić w każdej chwili w tym samym miejscu; wycofanie zgody wyłącza narzędzie i usuwa jego ciasteczka.</p>
 
         <h2>Usługa na tablecie: jakie dane i gdzie leżą</h2>
         <div class="tabela-wrap">
@@ -110,7 +156,7 @@
   </main>
 
   <footer class="stopka">
-    <div class="kontener"><p class="drobne">© <span data-rok>2026</span> <span data-cfg="marka">Pomocnik Rodziny</span> · Prywatność, wersja 1, 18.12.2026. <a href="index.html">Strona główna</a></p></div>
+    <div class="kontener"><p class="drobne">© <span data-rok>2026</span> <span data-cfg="marka">Pomocnik Rodziny</span> · Prywatność, wersja <span data-cfg="polityka.wersja">2</span>, <span data-cfg="polityka.data">19.12.2026</span>. <a href="index.html">Strona główna</a></p></div>
   </footer>
 
   <script src="dane-strony.js"></script>

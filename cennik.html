@@ -6,6 +6,7 @@
   <title>Cennik — Pomocnik Rodziny</title>
   <meta name="description" content="Konfiguracja 349 zł jednorazowo, abonament 49, 79 lub 129 zł miesięcznie. Ceny na start, bez umowy na czas określony. Karta SIM nie jest konieczna. Co działa, gdy abonament nie jest opłacony.">
   <link rel="stylesheet" href="styl.css">
+  <script src="ruch.js"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
 </head>
 <body>
@@ -20,7 +21,7 @@
         <a href="index.html#pomoc">Zdalna pomoc</a>
         <a href="cennik.html" aria-current="page">Cennik</a>
         <a href="faq.html">Pytania</a>
-        <a href="index.html#kontakt" class="btn btn-glowny" style="padding:10px 18px;color:#fff">Zgłoś się</a>
+        <a href="index.html#kontakt" class="btn btn-glowny" style="padding:10px 18px;color:#fff" data-ruch="nav-zglos">Zgłoś się</a>
         <button class="motyw-przycisk" type="button" aria-label="Przełącz tryb">☾</button>
       </nav>
     </div>
@@ -73,7 +74,7 @@
               <li>Pomoc mailowa, odpowiedź do 2 dni roboczych</li>
               <li>1 opiekun z dostępem</li>
             </ul>
-            <a href="index.html?plan=podstawowy#kontakt" class="btn btn-drugi">Pytam o Podstawowy</a>
+            <a href="index.html?plan=podstawowy#kontakt" class="btn btn-drugi" data-ruch="cennik-podstawowy">Pytam o Podstawowy</a>
           </div>
           <div class="karta plan wyrozniony">
             <span class="wstazka">Polecany</span>
@@ -87,7 +88,7 @@
               <li>Comiesięczny przegląd tabletu</li>
               <li>2 opiekunów</li>
             </ul>
-            <a href="index.html?plan=z-opieka#kontakt" class="btn btn-glowny">Pytam o Z opieką</a>
+            <a href="index.html?plan=z-opieka#kontakt" class="btn btn-glowny" data-ruch="cennik-z-opieka">Pytam o Z opieką</a>
           </div>
           <div class="karta plan">
             <h3>Pełna opieka</h3>
@@ -100,7 +101,7 @@
               <li>Tablet zastępczy przy awarii</li>
               <li>Do 4 opiekunów</li>
             </ul>
-            <a href="index.html?plan=pelna-opieka#kontakt" class="btn btn-drugi">Pytam o Pełną opiekę</a>
+            <a href="index.html?plan=pelna-opieka#kontakt" class="btn btn-drugi" data-ruch="cennik-pelna-opieka">Pytam o Pełną opiekę</a>
           </div>
         </div>
         <p style="margin-top:22px;color:var(--tekst-sub)">Plany różnią się tym, ile pracy bierzemy na siebie — nie tym, co potrafi sam tablet.
@@ -159,7 +160,7 @@
       <div class="kontener">
         <h2>Masz pytania o cenę?</h2>
         <p style="color:var(--tekst-sub)">Napisz albo zadzwoń — pomożemy dobrać plan.</p>
-        <div class="btn-grupa"><a class="btn btn-glowny" href="index.html#kontakt">Zgłoś się, oddzwonimy</a><a class="btn btn-drugi" data-cfg="kontakt.telefon" data-cfg-attr="href-tel" data-cfg-tekst href="#">Zadzwoń</a></div>
+        <div class="btn-grupa"><a class="btn btn-glowny" href="index.html#kontakt" data-ruch="cennik-zglos">Zgłoś się, oddzwonimy</a><a class="btn btn-drugi" data-cfg="kontakt.telefon" data-cfg-attr="href-tel" data-cfg-tekst href="#">Zadzwoń</a></div>
       </div>
     </section>
   </main>

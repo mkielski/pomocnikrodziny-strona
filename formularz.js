@@ -4,7 +4,9 @@
    - wysyła zgłoszenie JSON-em na ADRES_ZGLOSZEN (POST),
    - 204 (albo inna odpowiedź 2xx) -> dziekujemy.html,
    - 429, inne 4xx, 5xx, błąd sieci -> czytelny komunikat z mailem i telefonem.
-   Bez localStorage, bez trackerów, bez zewnętrznych skryptów.
+   - dołącza utm_* z adresu wejścia (ruch.js trzyma je w pamięci strony),
+   - mówi licznikowi ruchu (ruch.js) o etapach: form_submit, form_error, lead_sent.
+   Bez localStorage i bez zewnętrznych skryptów; lead_sent dopiero po odpowiedzi 2xx serwera.
    Pole „website” to pułapka na boty: ludzie go nie widzą, wysyłamy je puste.
    ========================================================================= */
 (function () {
@@ -84,6 +86,14 @@
     return "Nie udało się wysłać zgłoszenia. Sprawdź połączenie z internetem i spróbuj jeszcze raz.";
   }
 
+  /* Licznik ruchu (ruch.js); bez niego formularz działa tak samo. */
+  function ruch(nazwa, miejsce) {
+    try { if (window.Ruch) window.Ruch.zdarzenie(nazwa, miejsce); } catch (e) {}
+  }
+  function znacznikiLinku() {
+    try { return window.Ruch ? window.Ruch.utmDoZgloszenia() : {}; } catch (e) { return {}; }
+  }
+
   function wartosc(form, nazwa) {
     var el = form.elements[nazwa];
     return el ? String(el.value).trim() : "";
@@ -107,6 +117,8 @@
     if (TABLET.indexOf(tablet) !== -1) z.tablet = tablet;
     if (city) z.city = city;
     if (message) z.message = message;
+    var utm = znacznikiLinku();
+    Object.keys(utm).forEach(function (k) { z[k] = utm[k]; });
     return z;
   }
 
@@ -168,6 +180,7 @@
       }
 
       if (!ok) {
+        form.querySelectorAll('[aria-invalid="true"]').forEach(function (el) { ruch("form_error", el.name); });
         // fokus na pierwsze błędne pole (dostępność)
         var pierwszyBlad = form.querySelector('[aria-invalid="true"]');
         if (pierwszyBlad) pierwszyBlad.focus();
@@ -176,12 +189,18 @@
 
       wysylanie = true;
       if (przycisk) { przycisk.disabled = true; przycisk.textContent = "Wysyłam…"; }
+      ruch("form_submit");
 
       wyslij(zbudujZgloszenie(form)).then(function (status) {
         if (status >= 200 && status < 300) {
-          window.location.href = "dziekujemy.html";
+          var dalej = function () { window.location.href = "dziekujemy.html"; };
+          try {
+            if (window.Ruch) { window.Ruch.leadWyslany(dalej); return; }
+          } catch (e) {}
+          dalej();
           return;
         }
+        ruch("form_error", "wysylka");
         wysylanie = false;
         if (przycisk) { przycisk.disabled = false; przycisk.textContent = tekstPrzycisku; }
         if (bladWysylki) {

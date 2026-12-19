@@ -6,6 +6,7 @@
   <title>Pytania i odpowiedzi — Pomocnik Rodziny</title>
   <meta name="description" content="Najczęstsze pytania: nieopłacony abonament, cena, karta SIM, Wi‑Fi, jeden model tabletu, głos pomocnika, dopasowanie, prywatność, zdalna pomoc, rezygnacja.">
   <link rel="stylesheet" href="styl.css">
+  <script src="ruch.js"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
 </head>
 <body>
@@ -18,7 +19,7 @@
         <a href="jak-to-dziala.html">Jak to działa</a>
         <a href="cennik.html">Cennik</a>
         <a href="faq.html" aria-current="page">Pytania</a>
-        <a href="index.html#kontakt" class="btn btn-glowny" style="padding:10px 18px;color:#fff">Zgłoś się</a>
+        <a href="index.html#kontakt" class="btn btn-glowny" style="padding:10px 18px;color:#fff" data-ruch="nav-zglos">Zgłoś się</a>
         <button class="motyw-przycisk" type="button" aria-label="Przełącz tryb">☾</button>
       </nav>
     </div>
@@ -53,7 +54,7 @@
         <details><summary>Gdzie leżą dane?</summary><p>Kontakty, przypomnienia i notatki są na tablecie. Treści rozmów nie zapisujemy na naszym serwerze. Nasz serwer w Unii Europejskiej trzyma dane klienta, stan abonamentu i stan techniczny tabletu — bez treści rozmów. Szczegóły: <a href="prywatnosc.html">prywatność</a>.</p></details>
         <details><summary>Czy AI może się pomylić?</summary><p>Tak — i mówimy to uczciwie. Pomocnik to asystent AI, nie człowiek. To pomoc, nie wyrocznia i nie lekarz; nie jest urządzeniem medycznym.</p></details>
 
-        <p style="margin-top:28px"><a class="btn btn-glowny" href="index.html#kontakt">Nie ma Twojego pytania? Zgłoś się, oddzwonimy</a></p>
+        <p style="margin-top:28px"><a class="btn btn-glowny" href="index.html#kontakt" data-ruch="faq-zglos">Nie ma Twojego pytania? Zgłoś się, oddzwonimy</a></p>
       </div>
     </section>
   </main>
