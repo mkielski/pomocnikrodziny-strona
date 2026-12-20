@@ -410,3 +410,11 @@ html.ruch-czeka [data-wariant] { visibility: hidden; }
 .film .film-drobne { margin: 0; font-size: .85rem; color: var(--tekst-sub); }
 .filmy-podpis { max-width: 62ch; margin-top: 20px; font-size: .85rem; color: var(--tekst-sub); }
 .filmy-podpis a { color: var(--akcent); }
+/* Pięć filmów: 3 + 2 na szerokim ekranie (dolny rząd wyśrodkowany), 2 + 2 + 1 na średnim, jedna kolumna na telefonie. */
+.filmy-wiecej { margin: 24px 0 0; }
+@media (min-width: 960px) {
+  .filmy.filmy-piec { grid-template-columns: repeat(6, 1fr); }
+  .filmy.filmy-piec .film { grid-column: span 2; }
+  .filmy.filmy-piec .film:nth-child(4) { grid-column: 2 / span 2; }
+  .filmy.filmy-piec .film:nth-child(5) { grid-column: 4 / span 2; }
+}
