@@ -418,3 +418,7 @@ html.ruch-czeka [data-wariant] { visibility: hidden; }
   .filmy.filmy-piec .film:nth-child(4) { grid-column: 2 / span 2; }
   .filmy.filmy-piec .film:nth-child(5) { grid-column: 4 / span 2; }
 }
+/* Cztery filmy (strona główna): siatka 2 x 2 od 700 px, jedna kolumna na telefonie. Sześć filmów: 3 + 3 albo 2 + 2 + 2 z auto-fit. */
+@media (min-width: 700px) {
+  .filmy.filmy-cztery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

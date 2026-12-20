@@ -984,7 +984,8 @@
   /* ---------- Zdarzenia ze strony ---------- */
 
   function numerPytania(details) {
-    var wszystkie = Array.prototype.slice.call(document.querySelectorAll("main details"));
+    // Bez rozwijanych tekstów filmów (.film): to nie są pytania i nie mogą przesuwać numerów pytań.
+    var wszystkie = Array.prototype.slice.call(document.querySelectorAll("main details")).filter(function (d) { return !d.closest(".film"); });
     var i = wszystkie.indexOf(details);
     return i === -1 ? undefined : String(i + 1);
   }
@@ -1048,7 +1049,7 @@
     if (plan !== undefined && target.closest("a, button")) countSiteEvent("plan_choose", plan);
 
     var summary = target.closest("summary");
-    if (summary && summary.parentElement && summary.parentElement.tagName === "DETAILS" && !summary.parentElement.open) {
+    if (summary && !summary.closest(".film") && summary.parentElement && summary.parentElement.tagName === "DETAILS" && !summary.parentElement.open) {
       countSiteEvent("faq_open", numerPytania(summary.parentElement));
     }
   }
