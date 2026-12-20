@@ -390,3 +390,23 @@ html.ruch-czeka [data-wariant] { visibility: hidden; }
 }
 .ruch-komunikat p { margin: 0; flex: 1 1 240px; }
 .ruch-komunikat .btn { padding: 8px 16px; }
+
+/* Filmy „Zobacz, jak to działa” (index.html, jak-to-dziala.html). Wideo ładuje się dopiero po naciśnięciu „odtwórz” (preload="none"). */
+.filmy-lead { max-width: 62ch; color: var(--tekst-sub); }
+.filmy { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 28px; }
+.film {
+  background: var(--tlo-karta); border: 1px solid var(--ramka); border-radius: var(--promien); box-shadow: var(--cien-karta);
+  padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
+}
+.film h3 { margin: 0; font-size: 1.3rem; }
+.film .film-problem { margin: 0; color: var(--tekst-sub); }
+.film .film-zysk { margin: 0; font-weight: 700; }
+.film .okno { border-radius: 12px; overflow: hidden; background: var(--tlo-sekcja); aspect-ratio: 16 / 9; }
+.film .okno.pion { aspect-ratio: 9 / 16; max-width: 360px; width: 100%; margin: 0 auto; }
+.film video { width: 100%; height: 100%; display: block; object-fit: contain; background: var(--tlo-sekcja); }
+.film details { font-size: .95rem; }
+.film details summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.film details p { margin: 0 0 8px; }
+.film .film-drobne { margin: 0; font-size: .85rem; color: var(--tekst-sub); }
+.filmy-podpis { max-width: 62ch; margin-top: 20px; font-size: .85rem; color: var(--tekst-sub); }
+.filmy-podpis a { color: var(--akcent); }

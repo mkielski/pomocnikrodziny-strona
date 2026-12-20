@@ -3,7 +3,8 @@
    1) wstawia wartości z dane-strony.js w miejsca oznaczone data-cfg="...",
    2) przełącznik trybu jasny/ciemny (zapamiętany w localStorage),
    3) menu mobilne,
-   4) rok w stopce.
+   4) rok w stopce,
+   5) filmy: pion (9x16) na wąskich ekranach, poziom (16x9) na szerszych.
    Czysty vanilla JS, bez zależności. Nic nie wysyła na zewnątrz.
    ========================================================================= */
 (function () {
@@ -89,10 +90,39 @@
     });
   }
 
+  /* --- 5. Filmy: układ pionowy na wąskich ekranach, poziomy na szerszych ---
+     W HTML jest wersja pozioma (działa bez JS). Film z preload="none" niczego nie pobiera, więc zmiana źródeł
+     przed odtworzeniem nic nie kosztuje; filmu, który już gra albo ruszył, nie przełączamy. */
+  function initFilmy() {
+    var filmy = document.querySelectorAll("video[data-baza]");
+    if (!filmy.length || !window.matchMedia) return;
+    var waski = window.matchMedia("(max-width: 640px)");
+    function ustaw() {
+      filmy.forEach(function (v) {
+        if (!v.paused || v.currentTime > 0) return;
+        var uklad = waski.matches ? "9x16" : "16x9";
+        if (v.getAttribute("data-uklad") === uklad) return;
+        var baza = v.getAttribute("data-baza");
+        v.setAttribute("data-uklad", uklad);
+        v.setAttribute("poster", baza + "-" + uklad + "-plakat.jpg");
+        v.querySelectorAll("source[data-rozszerzenie]").forEach(function (z) {
+          z.setAttribute("src", baza + "-" + uklad + "." + z.getAttribute("data-rozszerzenie"));
+        });
+        var okno = v.parentNode;
+        if (okno && okno.classList) okno.classList.toggle("pion", waski.matches);
+        v.load();
+      });
+    }
+    ustaw();
+    if (waski.addEventListener) waski.addEventListener("change", ustaw);
+    else if (waski.addListener) waski.addListener(ustaw);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     wstawDane();
     initMotyw();
     initMenu();
     initRok();
+    initFilmy();
   });
 })();

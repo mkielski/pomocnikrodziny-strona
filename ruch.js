@@ -248,12 +248,20 @@
     }
   }
 
+  /** Miejsce zdarzenia „click” dla odtwarzacza filmu: film-<id>-start | -polowa | -koniec; undefined, gdy serwer by go nie przyjął. */
+  var FILM_ETAPY = ["start", "polowa", "koniec"];
+  function filmMiejsce(id, etap) {
+    if (FILM_ETAPY.indexOf(etap) === -1 || typeof id !== "string") return undefined;
+    var miejsce = "film-" + id + "-" + etap;
+    return SITE_EVENT_PLACE_PATTERN.test(miejsce) ? miejsce : undefined;
+  }
+
   var czyste = {
     siteEventPath: siteEventPath, deviceClass: deviceClass, parseHomeTestSetting: parseHomeTestSetting,
     homeTestRunning: homeTestRunning, drawHomeVariant: drawHomeVariant, homeTestMarkOf: homeTestMarkOf,
     parseAnalytics: parseAnalytics, hasConsentTools: hasConsentTools, parseTrafficSource: parseTrafficSource,
     visitSourceOf: visitSourceOf, utmForLead: utmForLead, entryLeadsHome: entryLeadsHome,
-    previewVariant: previewVariant, isSeen: isSeen, parseConsent: parseConsent,
+    previewVariant: previewVariant, isSeen: isSeen, parseConsent: parseConsent, filmMiejsce: filmMiejsce,
     stale: { SITE_EVENT_NAMES: SITE_EVENT_NAMES, HOME_SECTIONS: HOME_SECTIONS, ZGODA_WERSJA: ZGODA_WERSJA },
   };
   if (typeof module !== "undefined" && module.exports) module.exports = czyste;
@@ -1057,6 +1065,36 @@
     elementy.forEach(function (e) { o.observe(e); });
   }
 
+  /**
+   * Odtwarzacze filmów (<video data-film="id">): zdarzenie „click” z miejscem film-<id>-start (pierwsze odtworzenie),
+   * -polowa (obejrzana połowa długości, liczona z czasu oglądania, więc przewinięcie nie wlicza się) i -koniec
+   * (film doszedł do końca po obejrzeniu połowy). Każde najwyżej raz na stronę. Bez cookies, bez zapisu w przeglądarce.
+   */
+  function initFilmy() {
+    Array.prototype.slice.call(document.querySelectorAll("video[data-film]")).forEach(function (v) {
+      var id = v.getAttribute("data-film");
+      var zrobione = {};
+      var obejrzane = 0, ostatni = null;
+      function raz(etap) {
+        if (zrobione[etap]) return;
+        zrobione[etap] = true;
+        var miejsce = filmMiejsce(id, etap);
+        if (miejsce !== undefined) countSiteEvent("click", miejsce);
+      }
+      function polowa() { return v.duration > 0 && obejrzane >= v.duration / 2; }
+      v.addEventListener("play", function () { raz("start"); });
+      v.addEventListener("seeking", function () { ostatni = null; });
+      v.addEventListener("pause", function () { ostatni = null; });
+      v.addEventListener("timeupdate", function () {
+        if (v.paused || v.seeking) { ostatni = null; return; }
+        if (ostatni !== null && v.currentTime > ostatni && v.currentTime - ostatni < 1.5) obejrzane += v.currentTime - ostatni;
+        ostatni = v.currentTime;
+        if (polowa()) raz("polowa");
+      });
+      v.addEventListener("ended", function () { ostatni = null; if (polowa()) raz("koniec"); });
+    });
+  }
+
   function initFormularz() {
     var form = document.getElementById("formularz-kontakt");
     if (!form) return;
@@ -1097,6 +1135,7 @@
       });
     }
     initFormularz();
+    initFilmy();
     dodajLinkWStopce();
     pokazPotwierdzenieLicznika();
   }
