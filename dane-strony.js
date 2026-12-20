@@ -46,8 +46,8 @@ const DANE_STRONY = {
 
   /* --- Polityka prywatności: numer i data wersji (prywatnosc.html, stopka tej strony) --- */
   polityka: {
-    wersja: "2",                    // wersja 2: licznik odwiedzin, ścieżka wizyty, narzędzia tylko za zgodą
-    data: "19.12.2026",
+    wersja: "3",                    // wersja 3: zapis zgłoszeń z formularza w systemie kontaktów (12 mies.); wersja 2: licznik odwiedzin, ścieżka wizyty, narzędzia tylko za zgodą
+    data: "20.12.2026",
   },
 
   /* --- Linki prawne --- */
