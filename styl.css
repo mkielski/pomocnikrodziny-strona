@@ -140,14 +140,38 @@ section { padding: 56px 0; }
 
 /* ---------- Hero ---------- */
 .hero { padding: 72px 0 64px; }
-.hero-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
 .hero .nad { color: var(--akcent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.95rem; margin: 0 0 12px; }
 .hero .lead { font-size: 1.3rem; color: var(--tekst-sub); max-width: 54ch; }
-.hero-wizual {
-  background: var(--akcent-tlo); border: 1px solid var(--ramka); border-radius: var(--promien);
-  aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center;
-  text-align: center; padding: 24px; color: var(--tekst-sub);
+/* Film „Pomocnik w skrócie” (zawsze 16x9). Okno ma stałe proporcje, więc plakat i pierwsze klatki nie przesuwają układu. */
+.hero-film { min-width: 0; width: 100%; max-width: 720px; justify-self: center; display: flex; flex-direction: column; gap: 10px; }
+.hero-film .okno {
+  position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9;
+  background: var(--tlo-sekcja); border: 1px solid var(--ramka); box-shadow: var(--cien-karta);
 }
+.hero-film video { width: 100%; height: 100%; display: block; object-fit: contain; background: var(--tlo-sekcja); }
+.hero-film .film-wlacz {
+  position: absolute; left: 12px; top: 12px; min-height: 48px; min-width: 44px; padding: 10px 20px 10px 16px;
+  display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+  font: inherit; font-size: 1.05rem; font-weight: 700; line-height: 1.2;
+  color: #fff; background: rgba(28, 20, 14, 0.9); border: 2px solid #fff; border-radius: 999px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+.hero-film .film-wlacz[hidden] { display: none; }
+.hero-film .film-wlacz:hover { background: #000; }
+.hero-film .film-wlacz:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; box-shadow: 0 0 0 6px #fff; }
+.hero-film .film-wlacz svg { flex: none; }
+.hero-film-podpis { margin: 0; font-size: .95rem; color: var(--tekst-sub); }
+/* Dwie kolumny hero (tekst | film) dopiero od 960 px: węższa kolumna robiła film za mały; niżej film jest pod tekstem. */
+@media (min-width: 960px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .hero-film .film-wlacz { left: 8px; top: 8px; min-height: 44px; padding: 8px 16px 8px 12px; gap: 8px; font-size: 1rem; }
+}
+.hero-film details { font-size: .95rem; }
+.hero-film details summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.hero-film details p { margin: 0 0 8px; }
 
 /* ---------- Karty / siatki ---------- */
 .siatka { display: grid; gap: 22px; grid-template-columns: 1fr; }
@@ -272,7 +296,6 @@ section { padding: 56px 0; }
 @media (min-width: 720px) {
   .siatka-2 { grid-template-columns: 1fr 1fr; }
   .siatka-3 { grid-template-columns: repeat(3, 1fr); }
-  .hero-grid { grid-template-columns: 1.1fr 0.9fr; }
   .cennik-grid { grid-template-columns: repeat(2, 1fr); }
   .stopka-grid { grid-template-columns: 2fr 1fr 1fr; }
 }
@@ -421,4 +444,14 @@ html.ruch-czeka [data-wariant] { visibility: hidden; }
 /* Cztery filmy (strona główna): siatka 2 x 2 od 700 px, jedna kolumna na telefonie. Sześć filmów: 3 + 3 albo 2 + 2 + 2 z auto-fit. */
 @media (min-width: 700px) {
   .filmy.filmy-cztery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Pierwszy film na jak-to-dziala.html („Pomocnik w skrócie”): cały rząd; od 900 px film po lewej, tekst po prawej. */
+.filmy .film-szeroki { grid-column: 1 / -1; }
+@media (min-width: 900px) {
+  .filmy .film-szeroki {
+    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 24px; row-gap: 12px; align-items: start;
+  }
+  .filmy .film-szeroki .okno { grid-column: 1; grid-row: 1 / -1; }
+  .filmy .film-szeroki > :not(.okno) { grid-column: 2; }
 }

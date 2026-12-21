@@ -1,0 +1,10 @@
+Codziennie dzwonisz do mamy z pytaniem, czy wzięła leki?
+Na ekranie mama widzi, co ją dziś czeka.
+Pomocnik: Halinko, pora na leki: tabletka na ciśnienie.
+Pomocnik: Jedna tabletka po śniadaniu, popita wodą.
+Pomocnik: Powiedz: już wzięłam, albo: przypomnij później.
+Mama odpowiada głosem albo jednym dużym przyciskiem.
+Mama: Już wzięłam.
+Pomocnik: Dobrze, zapisane.
+Jeśli mama nie odpowie, Pomocnik przypomni jeszcze raz. Działa też bez internetu.
+Pomocnik Rodziny. Mama pamięta, a ty masz spokój.

@@ -1,37 +1,41 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:04.000
-Piszesz do taty SMS-a, a on go nie czyta?
+00:00:00.000 --> 00:00:04.220
+Wysyłasz tacie SMS-a, a on nie odczyta drobnych liter?
 
 2
-00:00:04.000 --> 00:00:08.600
+00:00:04.220 --> 00:00:08.240
 Pomocnik pokazuje SMS-a na cały ekran i czyta go na głos.
 
 3
-00:00:08.600 --> 00:00:13.200
+00:00:08.240 --> 00:00:12.080
 Pomocnik: Wiadomość od Ani: Tato, będę jutro o piątej. Ania.
 
 4
-00:00:13.200 --> 00:00:18.100
+00:00:12.080 --> 00:00:16.290
 Żeby odpisać, tata naciska jeden przycisk i mówi, co napisać.
 
 5
-00:00:18.100 --> 00:00:20.300
+00:00:16.290 --> 00:00:19.250
 Tata: Dobrze, czekam na Ciebie.
 
 6
-00:00:20.300 --> 00:00:23.900
-Pomocnik: Do Ani: «Dobrze, czekam na Ciebie.». Wysłać?
+00:00:19.250 --> 00:00:23.780
+Pomocnik: Do Ani: «Dobrze, czekam na Ciebie.» Wysłać?
 
 7
-00:00:23.900 --> 00:00:28.000
-Pomocnik wysyła dopiero wtedy, gdy tata potwierdzi.
+00:00:23.780 --> 00:00:25.430
+Tata: Tak.
 
 8
-00:00:28.000 --> 00:00:29.800
+00:00:25.430 --> 00:00:27.260
 Pomocnik: Wysłano do Ani.
 
 9
-00:00:29.800 --> 00:00:35.200
-Pomocnik Rodziny. Piszesz ty, a tata słyszy.
+00:00:27.260 --> 00:00:30.940
+Pomocnik wysyła dopiero wtedy, gdy tata potwierdzi.
+
+10
+00:00:30.940 --> 00:00:36.290
+Pomocnik Rodziny. Ty piszesz, a tata słyszy.

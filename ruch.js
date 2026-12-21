@@ -256,12 +256,47 @@
     return SITE_EVENT_PLACE_PATTERN.test(miejsce) ? miejsce : undefined;
   }
 
+  /**
+   * Pomiar jednego filmu: każda metoda zwraca listę etapów („start”, „polowa”, „koniec”) do policzenia teraz; każdy etap
+   * najwyżej raz. Połowa liczy się z czasu oglądania (przewinięcie się nie wlicza), koniec tylko po obejrzeniu połowy.
+   * czekaNaKlik = film, który gra sam bez dźwięku (hero na stronie głównej): odtwarzanie bez dźwięku się nie liczy;
+   * start, a po nim połowa i koniec, liczą się dopiero od kliknięcia „Włącz dźwięk” / „Odtwórz film” (wlaczony()).
+   */
+  function licznikFilmu(czekaNaKlik) {
+    var zrobione = {}, obejrzane = 0, ostatni = null, liczy = !czekaNaKlik;
+    function raz(etap) {
+      if (zrobione[etap]) return [];
+      zrobione[etap] = true;
+      return [etap];
+    }
+    function polowa(dlugosc) { return dlugosc > 0 && obejrzane >= dlugosc / 2; }
+    return {
+      wlaczony: function () {
+        if (!liczy) { liczy = true; obejrzane = 0; ostatni = null; }
+        return raz("start");
+      },
+      play: function () { return liczy ? raz("start") : []; },
+      przerwa: function () { ostatni = null; },
+      postep: function (czas, dlugosc, gra) {
+        if (!gra || !liczy) { ostatni = null; return []; }
+        if (ostatni !== null && czas > ostatni && czas - ostatni < 1.5) obejrzane += czas - ostatni;
+        ostatni = czas;
+        return polowa(dlugosc) ? raz("polowa") : [];
+      },
+      koniec: function (dlugosc) {
+        ostatni = null;
+        return liczy && polowa(dlugosc) ? raz("koniec") : [];
+      },
+    };
+  }
+
   var czyste = {
     siteEventPath: siteEventPath, deviceClass: deviceClass, parseHomeTestSetting: parseHomeTestSetting,
     homeTestRunning: homeTestRunning, drawHomeVariant: drawHomeVariant, homeTestMarkOf: homeTestMarkOf,
     parseAnalytics: parseAnalytics, hasConsentTools: hasConsentTools, parseTrafficSource: parseTrafficSource,
     visitSourceOf: visitSourceOf, utmForLead: utmForLead, entryLeadsHome: entryLeadsHome,
     previewVariant: previewVariant, isSeen: isSeen, parseConsent: parseConsent, filmMiejsce: filmMiejsce,
+    licznikFilmu: licznikFilmu,
     stale: { SITE_EVENT_NAMES: SITE_EVENT_NAMES, HOME_SECTIONS: HOME_SECTIONS, ZGODA_WERSJA: ZGODA_WERSJA },
   };
   if (typeof module !== "undefined" && module.exports) module.exports = czyste;
@@ -984,8 +1019,8 @@
   /* ---------- Zdarzenia ze strony ---------- */
 
   function numerPytania(details) {
-    // Bez rozwijanych tekstów filmów (.film): to nie są pytania i nie mogą przesuwać numerów pytań.
-    var wszystkie = Array.prototype.slice.call(document.querySelectorAll("main details")).filter(function (d) { return !d.closest(".film"); });
+    // Bez rozwijanych tekstów filmów (.film, .hero-film): to nie są pytania i nie mogą przesuwać numerów pytań.
+    var wszystkie = Array.prototype.slice.call(document.querySelectorAll("main details")).filter(function (d) { return !d.closest(".film, .hero-film"); });
     var i = wszystkie.indexOf(details);
     return i === -1 ? undefined : String(i + 1);
   }
@@ -1049,7 +1084,7 @@
     if (plan !== undefined && target.closest("a, button")) countSiteEvent("plan_choose", plan);
 
     var summary = target.closest("summary");
-    if (summary && !summary.closest(".film") && summary.parentElement && summary.parentElement.tagName === "DETAILS" && !summary.parentElement.open) {
+    if (summary && !summary.closest(".film, .hero-film") && summary.parentElement && summary.parentElement.tagName === "DETAILS" && !summary.parentElement.open) {
       countSiteEvent("faq_open", numerPytania(summary.parentElement));
     }
   }
@@ -1070,29 +1105,25 @@
    * Odtwarzacze filmów (<video data-film="id">): zdarzenie „click” z miejscem film-<id>-start (pierwsze odtworzenie),
    * -polowa (obejrzana połowa długości, liczona z czasu oglądania, więc przewinięcie nie wlicza się) i -koniec
    * (film doszedł do końca po obejrzeniu połowy). Każde najwyżej raz na stronę. Bez cookies, bez zapisu w przeglądarce.
+   * Film z data-film-czeka (hero) gra sam bez dźwięku; liczy się dopiero od zdarzenia „film-wlaczony”, które strona.js
+   * wysyła po kliknięciu „Włącz dźwięk” / „Odtwórz film” (licznikFilmu).
    */
   function initFilmy() {
     Array.prototype.slice.call(document.querySelectorAll("video[data-film]")).forEach(function (v) {
       var id = v.getAttribute("data-film");
-      var zrobione = {};
-      var obejrzane = 0, ostatni = null;
-      function raz(etap) {
-        if (zrobione[etap]) return;
-        zrobione[etap] = true;
-        var miejsce = filmMiejsce(id, etap);
-        if (miejsce !== undefined) countSiteEvent("click", miejsce);
+      var licznik = licznikFilmu(v.hasAttribute("data-film-czeka"));
+      function policz(etapy) {
+        etapy.forEach(function (etap) {
+          var miejsce = filmMiejsce(id, etap);
+          if (miejsce !== undefined) countSiteEvent("click", miejsce);
+        });
       }
-      function polowa() { return v.duration > 0 && obejrzane >= v.duration / 2; }
-      v.addEventListener("play", function () { raz("start"); });
-      v.addEventListener("seeking", function () { ostatni = null; });
-      v.addEventListener("pause", function () { ostatni = null; });
-      v.addEventListener("timeupdate", function () {
-        if (v.paused || v.seeking) { ostatni = null; return; }
-        if (ostatni !== null && v.currentTime > ostatni && v.currentTime - ostatni < 1.5) obejrzane += v.currentTime - ostatni;
-        ostatni = v.currentTime;
-        if (polowa()) raz("polowa");
-      });
-      v.addEventListener("ended", function () { ostatni = null; if (polowa()) raz("koniec"); });
+      v.addEventListener("film-wlaczony", function () { policz(licznik.wlaczony()); });
+      v.addEventListener("play", function () { policz(licznik.play()); });
+      v.addEventListener("seeking", licznik.przerwa);
+      v.addEventListener("pause", licznik.przerwa);
+      v.addEventListener("timeupdate", function () { policz(licznik.postep(v.currentTime, v.duration, !v.paused && !v.seeking)); });
+      v.addEventListener("ended", function () { policz(licznik.koniec(v.duration)); });
     });
   }
 

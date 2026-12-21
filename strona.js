@@ -118,11 +118,58 @@
     else if (waski.addListener) waski.addListener(ustaw);
   }
 
+  /* --- 6. Film w hero (strona główna): zawsze 16x9, gra sam bez dźwięku w pętli (napisy są w obrazie) ---
+     Przycisk „Włącz dźwięk” puszcza film od początku z dźwiękiem i odtwarzaczem. Przy ograniczonym ruchu albo oszczędzaniu
+     danych film nie rusza sam: plakat, odtwarzacz i przycisk „Odtwórz film”. Zdarzenie „film-wlaczony” na <video>
+     odbiera ruch.js (pomiar liczy się dopiero od niego, README.md). */
+  function initHeroFilm() {
+    var v = document.querySelector("video[data-film-czeka]");
+    var btn = document.querySelector("[data-film-wlacz]");
+    if (!v || !btn) return;
+    var wlaczony = false;
+    var bezRuchu = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var oszczedza = !!(navigator.connection && navigator.connection.saveData);
+    var bezAutostartu = bezRuchu || oszczedza;
+    var napis = btn.querySelector("[data-film-wlacz-napis]") || btn;
+
+    // zPrzycisku: z naszego przycisku (od początku, fokus na odtwarzacz); bez niego: przycisk odtwarzacza już puścił film.
+    function wlacz(zPrzycisku) {
+      if (wlaczony) return;
+      wlaczony = true;
+      v.loop = false;
+      v.muted = false;
+      v.controls = true;
+      btn.hidden = true;
+      if (zPrzycisku) {
+        try { v.currentTime = 0; } catch (e) { /* bez metadanych: film i tak zacznie od początku */ }
+        var p = v.play();
+        if (p && p.catch) p.catch(function () { /* przeglądarka nie pozwoliła: odtwarzacz jest widoczny */ });
+        v.focus();
+      }
+      v.dispatchEvent(new Event("film-wlaczony"));
+    }
+
+    if (bezAutostartu) {
+      v.removeAttribute("autoplay");
+      v.autoplay = false;
+      v.loop = false;
+      v.pause();
+      try { v.currentTime = 0; } catch (e) { /* jeszcze bez metadanych */ }
+      v.controls = true;
+      napis.textContent = "Odtwórz film";
+      // Odtworzenie przyciskiem odtwarzacza to też świadoma decyzja: działa jak „Odtwórz film”.
+      v.addEventListener("play", function () { wlacz(false); });
+    }
+    btn.hidden = false;
+    btn.addEventListener("click", function () { wlacz(true); });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     wstawDane();
     initMotyw();
     initMenu();
     initRok();
     initFilmy();
+    initHeroFilm();
   });
 })();

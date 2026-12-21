@@ -1,0 +1,10 @@
+Wysyłasz tacie SMS-a, a on nie odczyta drobnych liter?
+Pomocnik pokazuje SMS-a na cały ekran i czyta go na głos.
+Pomocnik: Wiadomość od Ani: Tato, będę jutro o piątej. Ania.
+Żeby odpisać, tata naciska jeden przycisk i mówi, co napisać.
+Tata: Dobrze, czekam na Ciebie.
+Pomocnik: Do Ani: «Dobrze, czekam na Ciebie.» Wysłać?
+Tata: Tak.
+Pomocnik: Wysłano do Ani.
+Pomocnik wysyła dopiero wtedy, gdy tata potwierdzi.
+Pomocnik Rodziny. Ty piszesz, a tata słyszy.

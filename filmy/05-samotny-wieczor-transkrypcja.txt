@@ -1,0 +1,10 @@
+Wieczorem u mamy jest cicho?
+Ulubione radio mama włącza jednym przyciskiem.
+Albo po prostu mówi.
+Mama: Włącz Jedynkę.
+Pomocnik: Włączam Jedynkę.
+A gdy ma ochotę, rozmawia z Pomocnikiem.
+Mama: Cicho dziś u mnie wieczorem. Porozmawiasz ze mną chwilę?
+Pomocnik: Jasne, Halinko, chętnie z tobą pogadam. O czym chciałabyś powspominać albo posłuchać?
+Pomocnik to asystent AI, nie człowiek. Mówi spokojnie i zwraca się po imieniu.
+Pomocnik Rodziny. Radio i rozmowa, kiedy mama ma ochotę.

@@ -69,16 +69,36 @@
             <strong><span data-cfg="cennik.planPodstawowy">49</span> zł</strong> miesięcznie · bez umowy na czas określony
           </p>
         </div>
-        <div class="hero-wizual ilustracja" role="img" aria-label="Rysunek poglądowy: tablet z dużymi kaflami i przyciskiem „Mów”.">
-          <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
-            <rect x="40" y="30" width="320" height="240" rx="26" stroke-width="6" style="fill:var(--tlo-karta);stroke:var(--tekst-sub)"/>
-            <rect x="70" y="58" width="122" height="70" rx="14" stroke-width="3" style="fill:var(--akcent-tlo);stroke:var(--ramka)"/>
-            <rect x="208" y="58" width="122" height="70" rx="14" stroke-width="3" style="fill:var(--akcent-tlo);stroke:var(--ramka)"/>
-            <rect x="70" y="142" width="122" height="52" rx="14" stroke-width="3" style="fill:var(--tlo-sekcja);stroke:var(--ramka)"/>
-            <rect x="208" y="142" width="122" height="52" rx="14" stroke-width="3" style="fill:var(--tlo-sekcja);stroke:var(--ramka)"/>
-            <rect x="70" y="208" width="260" height="44" rx="22" style="fill:var(--akcent)"/>
-            <text x="200" y="238" text-anchor="middle" font-size="24" font-weight="700" font-family="inherit" style="fill:var(--tlo-karta)">Mów</text>
-          </svg>
+        <!-- Film „Pomocnik w skrócie”: zawsze 16x9 (bez data-baza, więc strona.js go nie przełącza na pion).
+             Gra sam bez dźwięku w pętli; „Włącz dźwięk” / „Odtwórz film” obsługuje strona.js (initHeroFilm),
+             pomiar w ruch.js liczy się dopiero od tego kliknięcia (data-film-czeka, README.md). -->
+        <div class="hero-film">
+          <div class="okno">
+            <video autoplay muted loop playsinline preload="metadata" poster="filmy/00-pomocnik-w-skrocie-16x9-plakat.jpg" width="1920" height="1080" data-film="w-skrocie" data-film-czeka aria-label="Film (32 s): Pomocnik w skrócie. Prawdziwe ekrany tabletu po kolei: ekran główny z przyciskiem Mów, radio włączane głosem, przypomnienie o leku, dzwonienie do bliskich, ekran połączenia z imieniem osoby, która dzwoni, SMS czytany na głos, rozmowa z Pomocnikiem i gry. Napisy są w obrazie.">
+              <source src="filmy/00-pomocnik-w-skrocie-16x9.webm" type="video/webm">
+              <source src="filmy/00-pomocnik-w-skrocie-16x9.mp4" type="video/mp4">
+              <track kind="captions" srclang="pl" label="Polski" src="filmy/00-pomocnik-w-skrocie.vtt">
+              Twoja przeglądarka nie odtwarza filmów. Tekst filmu jest poniżej.
+            </video>
+            <button type="button" class="film-wlacz" data-film-wlacz hidden>
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span data-film-wlacz-napis>Włącz dźwięk</span>
+            </button>
+          </div>
+          <p class="hero-film-podpis">Pomocnik w skrócie: prawdziwe ekrany aplikacji, pół minuty. Imiona są wymyślone, głosy syntetyczne (ElevenLabs).</p>
+          <details>
+            <summary>Tekst filmu (32 s)</summary>
+            <p>Pomocnik Rodziny to tablet, z którym rodzic po prostu rozmawia.</p>
+            <p>Mama: Włącz Jedynkę.</p>
+            <p>Pomocnik: Włączam Jedynkę.</p>
+            <p>Przypomina o lekach, na głos i na dużym ekranie.</p>
+            <p>Dzwoni do bliskich bez szukania numerów.</p>
+            <p>Wyraźnie pokazuje, kto dzwoni.</p>
+            <p>Czyta SMS-y na głos i pomaga odpisać.</p>
+            <p>Porozmawia, kiedy w domu jest cicho.</p>
+            <p>A dla przyjemności ma gry.</p>
+            <p>Pomocnik Rodziny. Rodzic sobie radzi, a ty masz spokój.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -108,42 +128,43 @@
     <section id="filmy">
       <div class="kontener">
         <h2>Zobacz, jak to działa — na prawdziwych ekranach</h2>
-        <p class="filmy-lead">Krótkie filmy z prawdziwej aplikacji. Imiona są wymyślone, ekrany i to, co mówi Pomocnik, są prawdziwe.
+        <p class="filmy-lead">Krótkie filmy, około pół minuty każdy. Ekrany i słowa Pomocnika pochodzą z prawdziwej aplikacji,
+          imiona są wymyślone, a głosy syntetyczne.
           Napisy są w obrazie, więc obejrzysz je także bez dźwięku; pod każdym filmem jest też jego tekst.</p>
         <div class="filmy filmy-cztery">
           <article class="film">
             <h3>Mama zapomina o lekach</h3>
             <p class="film-problem">Nie musisz codziennie dzwonić z pytaniem „wzięłaś?”.</p>
             <div class="okno">
-              <video controls preload="none" playsinline poster="filmy/01-leki-16x9-plakat.jpg" width="1920" height="1080" data-film="leki" data-baza="filmy/01-leki" data-uklad="16x9" aria-label="Film (34 s): Mama zapomina o lekach. Ekran tabletu: Pora na leki, Tabletka na ciśnienie, przyciski Już wzięte i Przypomnij za 10 minut.">
+              <video controls preload="none" playsinline poster="filmy/01-leki-16x9-plakat.jpg" width="1920" height="1080" data-film="leki" data-baza="filmy/01-leki" data-uklad="16x9" aria-label="Film (37 s): Mama zapomina o lekach. Ekran tabletu: Pora na leki, Tabletka na ciśnienie, przyciski Już wzięte i Przypomnij za 10 minut.">
                 <source src="filmy/01-leki-16x9.webm" type="video/webm" data-rozszerzenie="webm">
                 <source src="filmy/01-leki-16x9.mp4" type="video/mp4" data-rozszerzenie="mp4">
                 <track kind="captions" srclang="pl" label="Polski" src="filmy/01-leki.vtt">
                 Twoja przeglądarka nie odtwarza filmów. Tekst filmu jest poniżej.
               </video>
             </div>
-            <p class="film-zysk">Pomocnik przypomina na dużym ekranie i na głos, a mama odpowiada jednym słowem.</p>
+            <p class="film-zysk">Pomocnik przypomina na dużym ekranie i na głos, a mama odpowiada głosem albo jednym przyciskiem.</p>
             <details>
-              <summary>Tekst filmu (34 s)</summary>
+              <summary>Tekst filmu (37 s)</summary>
               <p>Codziennie dzwonisz do mamy z pytaniem, czy wzięła leki?</p>
-              <p>Pomocnik pokazuje jej, co ją dziś czeka.</p>
+              <p>Na ekranie mama widzi, co ją dziś czeka.</p>
               <p>Pomocnik: Halinko, pora na leki: tabletka na ciśnienie.</p>
               <p>Pomocnik: Jedna tabletka po śniadaniu, popita wodą.</p>
               <p>Pomocnik: Powiedz: już wzięłam, albo: przypomnij później.</p>
-              <p>Mama odpowiada głosem albo naciska jeden duży przycisk.</p>
+              <p>Mama odpowiada głosem albo jednym dużym przyciskiem.</p>
               <p>Mama: Już wzięłam.</p>
               <p>Pomocnik: Dobrze, zapisane.</p>
-              <p>Bez odpowiedzi przypomni znowu za kilka minut. Także bez internetu.</p>
+              <p>Jeśli mama nie odpowie, Pomocnik przypomni jeszcze raz. Działa też bez internetu.</p>
               <p>Pomocnik Rodziny. Mama pamięta, a ty masz spokój.</p>
             </details>
-            <p class="film-drobne">Przypomnienie o leku to budzik — Pomocnik nie doradza w sprawach zdrowia. Głos lektora: Piper, gosia (CC BY 4.0). Głos asystenta: Piper, mc_speech (CC0).</p>
+            <p class="film-drobne">Przypomnienie o leku to budzik — Pomocnik nie doradza w sprawach zdrowia. Głosy w filmach są syntetyczne (ElevenLabs).</p>
           </article>
 
           <article class="film">
             <h3>Mama sama dzwoni do wnuka</h3>
-            <p class="film-problem">Dzwoni tylko wtedy, gdy Ty zadzwonisz?</p>
+            <p class="film-problem">Mama chce zadzwonić do wnuka, ale gubi się w telefonie?</p>
             <div class="okno">
-              <video controls preload="none" playsinline poster="filmy/03-dzwoni-do-wnuka-16x9-plakat.jpg" width="1920" height="1080" data-film="dzwoni-do-wnuka" data-baza="filmy/03-dzwoni-do-wnuka" data-uklad="16x9" aria-label="Film (25 s): Mama sama dzwoni do wnuka. Ekran tabletu: Kuba, wnuk. Zadzwonić do Kuby? Przyciski Tak, zadzwoń i Nie.">
+              <video controls preload="none" playsinline poster="filmy/03-dzwoni-do-wnuka-16x9-plakat.jpg" width="1920" height="1080" data-film="dzwoni-do-wnuka" data-baza="filmy/03-dzwoni-do-wnuka" data-uklad="16x9" aria-label="Film (24 s): Mama sama dzwoni do wnuka. Ekran tabletu: Kuba, wnuk. Zadzwonić do Kuby? Przyciski Tak, zadzwoń i Nie.">
                 <source src="filmy/03-dzwoni-do-wnuka-16x9.webm" type="video/webm" data-rozszerzenie="webm">
                 <source src="filmy/03-dzwoni-do-wnuka-16x9.mp4" type="video/mp4" data-rozszerzenie="mp4">
                 <track kind="captions" srclang="pl" label="Polski" src="filmy/03-dzwoni-do-wnuka.vtt">
@@ -152,50 +173,50 @@
             </div>
             <p class="film-zysk">Mama dzwoni do wnuka sama, kiedy chce, bez szukania numeru.</p>
             <details>
-              <summary>Tekst filmu (25 s)</summary>
-              <p>Mama dzwoni tylko wtedy, gdy ty zadzwonisz?</p>
-              <p>Na ekranie jest duży przycisk do dzwonienia.</p>
-              <p>Zamiast numerów są imiona bliskich, wielkimi literami.</p>
-              <p>Pomocnik pyta, czy na pewno zadzwonić, a mama naciska Tak.</p>
+              <summary>Tekst filmu (24 s)</summary>
+              <p>Mama chce zadzwonić do wnuka, ale gubi się w telefonie?</p>
+              <p>Mama naciska duży przycisk Zadzwoń.</p>
+              <p>Zamiast numerów widzi imiona bliskich, dużymi literami.</p>
+              <p>Pomocnik upewnia się, czy zadzwonić. Mama naciska Tak.</p>
               <p>I już dzwoni do Kuby, bez szukania numeru.</p>
-              <p>Pomocnik Rodziny. Mama dzwoni sama, do kogo zechce.</p>
+              <p>Pomocnik Rodziny. Mama dzwoni sama, kiedy tylko chce.</p>
             </details>
-            <p class="film-drobne">Zwykłe połączenia telefoniczne wymagają karty SIM w tablecie. Głos lektora: Piper, gosia (CC BY 4.0).</p>
+            <p class="film-drobne">Zwykłe połączenia telefoniczne wymagają karty SIM w tablecie. Głosy w filmach są syntetyczne (ElevenLabs).</p>
           </article>
 
           <article class="film">
             <h3>Wieczorem u mamy jest cicho</h3>
             <p class="film-problem">Mama wieczorami siedzi sama, telewizor gra, a ona nie ma do kogo się odezwać.</p>
             <div class="okno">
-              <video controls preload="none" playsinline poster="filmy/05-samotny-wieczor-16x9-plakat.jpg" width="1920" height="1080" data-film="samotny-wieczor" data-baza="filmy/05-samotny-wieczor" data-uklad="16x9" aria-label="Film (36 s): Wieczorem u mamy jest cicho. Ekran tabletu: rozmowa z Pomocnikiem, napis Mówię, odpowiedź na prośbę mamy o rozmowę wieczorem i przycisk Zakończ.">
+              <video controls preload="none" playsinline poster="filmy/05-samotny-wieczor-16x9-plakat.jpg" width="1920" height="1080" data-film="samotny-wieczor" data-baza="filmy/05-samotny-wieczor" data-uklad="16x9" aria-label="Film (37 s): Wieczorem u mamy jest cicho. Ekran tabletu: rozmowa z Pomocnikiem, napis Mówię, odpowiedź na prośbę mamy o rozmowę wieczorem i przycisk Zakończ.">
                 <source src="filmy/05-samotny-wieczor-16x9.webm" type="video/webm" data-rozszerzenie="webm">
                 <source src="filmy/05-samotny-wieczor-16x9.mp4" type="video/mp4" data-rozszerzenie="mp4">
                 <track kind="captions" srclang="pl" label="Polski" src="filmy/05-samotny-wieczor.vtt">
                 Twoja przeglądarka nie odtwarza filmów. Tekst filmu jest poniżej.
               </video>
             </div>
-            <p class="film-zysk">Mama ma ulubione radio pod jednym przyciskiem i z kim pogadać, kiedy chce.</p>
+            <p class="film-zysk">Ulubione radio jednym przyciskiem albo jednym zdaniem, a gdy mama ma ochotę, rozmowa z Pomocnikiem.</p>
             <details>
-              <summary>Tekst filmu (36 s)</summary>
+              <summary>Tekst filmu (37 s)</summary>
               <p>Wieczorem u mamy jest cicho?</p>
               <p>Ulubione radio mama włącza jednym przyciskiem.</p>
-              <p>Albo jednym zdaniem.</p>
+              <p>Albo po prostu mówi.</p>
               <p>Mama: Włącz Jedynkę.</p>
               <p>Pomocnik: Włączam Jedynkę.</p>
-              <p>A gdy ma ochotę, po prostu rozmawia.</p>
+              <p>A gdy ma ochotę, rozmawia z Pomocnikiem.</p>
               <p>Mama: Cicho dziś u mnie wieczorem. Porozmawiasz ze mną chwilę?</p>
               <p>Pomocnik: Jasne, Halinko, chętnie z tobą pogadam. O czym chciałabyś powspominać albo posłuchać?</p>
-              <p>Pomocnik to asystent AI, nie człowiek. Odpowiada spokojnie i po imieniu.</p>
+              <p>Pomocnik to asystent AI, nie człowiek. Mówi spokojnie i zwraca się po imieniu.</p>
               <p>Pomocnik Rodziny. Radio i rozmowa, kiedy mama ma ochotę.</p>
             </details>
-            <p class="film-drobne">Pomocnik to asystent AI, nie człowiek. Rozmowa i radio wymagają internetu. Głos lektora: Piper, gosia (CC BY 4.0). Głos asystenta: Piper, mc_speech (CC0).</p>
+            <p class="film-drobne">Pomocnik to asystent AI, nie człowiek. Rozmowa i radio wymagają internetu. Głosy w filmach są syntetyczne (ElevenLabs).</p>
           </article>
 
           <article class="film">
-            <h3>Gry na długie popołudnie</h3>
-            <p class="film-problem">Po obiedzie mama nie ma co robić, a telewizor już się znudził.</p>
+            <h3>Gry dla przyjemności</h3>
+            <p class="film-problem">Mama lubi krzyżówki i łamigłówki?</p>
             <div class="okno">
-              <video controls preload="none" playsinline poster="filmy/06-gry-16x9-plakat.jpg" width="1920" height="1080" data-film="gry" data-baza="filmy/06-gry" data-uklad="16x9" aria-label="Film (36 s): Gry na długie popołudnie. Ekran tabletu: gra Pary, dwa odkryte obrazki z kubkiem, przyciski Wróć i Podpowiedź.">
+              <video controls preload="none" playsinline poster="filmy/06-gry-16x9-plakat.jpg" width="1920" height="1080" data-film="gry" data-baza="filmy/06-gry" data-uklad="16x9" aria-label="Film (35 s): Gry dla przyjemności. Ekran tabletu: gra Pary, dwa odkryte obrazki z kubkiem, przyciski Wróć i Podpowiedź.">
                 <source src="filmy/06-gry-16x9.webm" type="video/webm" data-rozszerzenie="webm">
                 <source src="filmy/06-gry-16x9.mp4" type="video/mp4" data-rozszerzenie="mp4">
                 <track kind="captions" srclang="pl" label="Polski" src="filmy/06-gry.vtt">
@@ -204,25 +225,23 @@
             </div>
             <p class="film-zysk">Pary, krzyżówka, pasjans, przysłowia i zagadki — dotykiem albo głosem, bez punktów i bez pośpiechu.</p>
             <details>
-              <summary>Tekst filmu (36 s)</summary>
-              <p>Po obiedzie mama nie ma co robić?</p>
-              <p>Na ekranie głównym jest kafel Gry.</p>
-              <p>Tu mama wybiera grę: dotykiem albo głosem.</p>
-              <p>W Parach mama szuka takich samych obrazków.</p>
+              <summary>Tekst filmu (35 s)</summary>
+              <p>Mama lubi krzyżówki i łamigłówki?</p>
+              <p>Na ekranie głównym jest kafelek Gry.</p>
+              <p>Mama wybiera grę dotykiem albo głosem.</p>
+              <p>W Parach szuka takich samych obrazków.</p>
               <p>Na koniec jest pochwała. Bez punktów i bez pośpiechu.</p>
               <p>W krzyżówce wybiera litery z dużych przycisków.</p>
-              <p>Pomocnik: Kto rano wstaje…</p>
+              <p>Pomocnik: Dokończ przysłowie: kto rano wstaje…</p>
               <p>Mama: …temu Pan Bóg daje.</p>
               <p>Pomocnik: Brawo! Kto rano wstaje, temu Pan Bóg daje.</p>
               <p>Pomocnik Rodziny. Gry dla przyjemności, dotykiem albo głosem.</p>
             </details>
-            <p class="film-drobne">Gry włącza rodzina w ustawieniach. Nie korzystają z AI; gry dotykowe działają bez internetu. Głos lektora: Piper, gosia (CC BY 4.0). Głos asystenta: Piper, mc_speech (CC0).</p>
+            <p class="film-drobne">Gry włącza rodzina w ustawieniach. Nie korzystają z AI; gry dotykowe działają bez internetu. Głosy w filmach są syntetyczne (ElevenLabs).</p>
           </article>
         </div>
         <p class="filmy-wiecej"><a href="jak-to-dziala.html#filmy" class="btn btn-drugi" data-ruch="filmy-wszystkie">Zobacz wszystkie filmy</a></p>
-        <p class="filmy-podpis">Głos lektora: Piper, gosia (CC BY 4.0) — model głosu dostrojony na zbiorze Hi‑Fi Multi‑Speaker English TTS Dataset
-          (NVIDIA, Bakhturina i in., 2021), licencja CC BY 4.0, <a href="https://www.openslr.org/109/" rel="noopener" target="_blank">openslr.org/109</a>.
-          Głosy w filmach są syntetyczne.</p>
+        <p class="filmy-podpis">Głosy w filmach są syntetyczne (ElevenLabs).</p>
       </div>
     </section>
 

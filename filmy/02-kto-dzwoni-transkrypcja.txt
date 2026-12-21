@@ -1,0 +1,8 @@
+Dzwonisz do taty, a on nie wie, jak odebrać?
+Pomocnik pokazuje dużymi literami, kto dzwoni.
+A przycisk Odbierz zajmuje pół ekranu.
+Tata: Halo, Aniu!
+Ania: Cześć, tato! Co słychać?
+Gdy słabo słychać, tata naciska Głośniej.
+Żeby się rozłączyć, trzeba dotknąć dwa razy. Rozmowa nie urwie się przez przypadek.
+Pomocnik Rodziny. Tata odbiera, a wy po prostu rozmawiacie.
