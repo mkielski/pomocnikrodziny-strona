@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl" data-motyw>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O nas — Pomocnik Rodziny</title>
+  <meta name="description" content="Kto prowadzi Pomocnika Rodziny, skąd się wziął i jak pracujemy: dane firmy, kontakt, zasady.">
+  <link rel="stylesheet" href="styl.css">
+  <script src="ruch.js"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+</head>
+<body>
+  <a class="skip-link" href="#tresc">Przejdź do treści</a>
+  <header class="top">
+    <div class="kontener">
+      <a class="logo" href="index.html"><svg class="znak" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="6" width="40" height="30" rx="7" fill="#a8431f"/><circle cx="16" cy="21" r="3.5" fill="#fff"/><circle cx="24" cy="21" r="3.5" fill="#fff"/><circle cx="32" cy="21" r="3.5" fill="#fff"/></svg><span data-cfg="marka">Pomocnik Rodziny</span></a>
+      <button class="menu-przycisk" aria-expanded="false" aria-controls="nawigacja">☰ Menu</button>
+      <nav class="nawigacja" id="nawigacja" aria-label="Główne">
+        <a href="jak-to-dziala.html">Jak to działa</a>
+        <a href="cennik.html">Cennik</a>
+        <a href="faq.html">Pytania</a>
+        <a href="index.html#kontakt" class="btn btn-glowny" style="padding:10px 18px;color:#fff" data-ruch="nav-zglos">Zgłoś się</a>
+        <button class="motyw-przycisk" type="button" aria-label="Przełącz tryb">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="tresc">
+    <section>
+      <div class="kontener" style="max-width:780px">
+        <h1>O nas</h1>
+
+        <h2>Kto prowadzi Pomocnika</h2>
+        <p>Pomocnika Rodziny prowadzi <span data-cfg="firma.wlascicielka">Sylwia Furtak</span> w ramach jednoosobowej działalności gospodarczej
+        (<span data-cfg="firma.nazwa">SYLWIA FURTAK</span>, <span data-cfg="firma.adres">ul. Jedności Narodowej 66/17, 50-258 Wrocław</span>,
+        NIP: <span data-cfg="firma.nip">8942864130</span>, <a data-cfg="firma.ceidg" data-cfg-attr="href" href="#" style="display:inline">wpis w CEIDG</a>).
+        Jesteśmy małym zespołem: tablet ustawiamy sami i sami odbieramy telefon, kiedy coś nie działa.</p>
+
+        <h2>Skąd się wziął</h2>
+        <p>Zaczęliśmy od tabletów dla dziadków w naszej rodzinie. Zwykły telefon z ekranem dotykowym był dla nich za trudny: za małe litery, za dużo ikon, a każde przypadkowe stuknięcie otwierało coś nowego.
+        Zrobiliśmy więc tablet, z którym się po prostu rozmawia. Dziś Pomocnik działa u nich na co dzień: dzwonią z nim do bliskich, słuchają radia i rozwiązują krzyżówki.</p>
+
+        <h2>Co robimy</h2>
+        <p>Zamieniamy zwykły tablet z Androidem w pomocnika sterowanego głosem: jeden duży przycisk „Mów”, rozmowa po polsku, telefony do bliskich, przypomnienia i SMS-y.
+        Rodzina ustawia wszystko w panelu na telefonie i może pomóc zdalnie. Więcej: <a href="jak-to-dziala.html" style="display:inline">jak to działa</a>.</p>
+
+        <h2>Jak pracujemy</h2>
+        <ul>
+          <li><strong>Jawnie.</strong> Zdalna pomoc i kamera są zawsze widoczne na ekranie seniora.</li>
+          <li><strong>Oszczędnie z danymi.</strong> Treści rozmów nie zapisujemy na naszym serwerze. Szczegóły: <a href="prywatnosc.html" style="display:inline">prywatność</a>.</li>
+          <li><strong>Bez obietnic zdrowotnych.</strong> Pomocnik to asystent AI, nie urządzenie medyczne ani alarmowe.</li>
+        </ul>
+
+        <h2>Kontakt</h2>
+        <p><a data-cfg="kontakt.email" data-cfg-attr="href-mail" data-cfg-tekst href="mailto:kontakt@pomocnikrodziny.pl" style="display:inline">kontakt@pomocnikrodziny.pl</a>,
+        telefon <a data-cfg="kontakt.telefon" data-cfg-attr="href-tel" data-cfg-tekst href="tel:+48739900739" style="display:inline">739 900 739</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="stopka">
+    <div class="kontener"><p class="drobne">© <span data-rok>2026</span> <span data-cfg="marka">Pomocnik Rodziny</span>. <a href="index.html">Strona główna</a> · <a href="prywatnosc.html">Prywatność</a></p></div>
+  </footer>
+
+  <script src="dane-strony.js"></script>
+  <script src="strona.js"></script>
+</body>
+</html>
