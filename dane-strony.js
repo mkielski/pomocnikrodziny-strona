@@ -37,8 +37,9 @@ const DANE_STRONY = {
   /* --- Cennik (ceny brutto, zł) --- */
   cennik: {
     waluta: "zł",
-    konfiguracja: "349",            // jednorazowo
-    wizyta: "+200",                 // plus dojazd; obszar ustalamy przy zgłoszeniu
+    konfiguracjaQr: "0",            // rodzina ustawia sama kodem QR
+    konfiguracja: "299",            // z naszą pomocą, do 2 godzin
+    wizyta: "699",                  // dojazd w dowolne miejsce w Polsce i konfiguracja na miejscu
     planPodstawowy: "49",           // zł / mies.
     planZOpieka: "79",
     planPelna: "129",
