@@ -42,6 +42,8 @@ const DANE_STRONY = {
     planPodstawowy: "49",           // zł / mies.
     planZOpieka: "79",
     planPelna: "129",
+    planKrotkie: "19,99",           // pakiet rozmów (serwer: plan short)
+    planRozmowy: "29,99",           // pakiet rozmów (serwer: plan talk)
   },
 
   /* --- Polityka prywatności: numer i data wersji (prywatnosc.html, stopka tej strony) --- */

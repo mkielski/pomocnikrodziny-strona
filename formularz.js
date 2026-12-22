@@ -15,7 +15,7 @@
   var ADRES_ZGLOSZEN = "https://api.pomocnikrodziny.pl/v1/public/lead";
   var LIMIT_CZASU_MS = 15000;
 
-  var PLANY = ["podstawowy", "z-opieka", "pelna-opieka", "nie-wiem"];
+  var PLANY = ["podstawowy", "z-opieka", "pelna-opieka", "krotkie-rozmowy", "rozmowy", "nie-wiem"];
   var TABLET = ["mam", "kupie", "nie-wiem"];
   var MAKS = { name: 80, phone: 30, city: 60, message: 1000 };
 
