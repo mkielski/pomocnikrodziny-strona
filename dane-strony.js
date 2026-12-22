@@ -39,6 +39,7 @@ const DANE_STRONY = {
     waluta: "zł",
     konfiguracjaQr: "0",            // rodzina ustawia sama kodem QR
     konfiguracja: "299",            // z naszą pomocą, do 2 godzin
+    dopasowanie: "399",             // urządzenie spoza listy, Android 14+
     wizyta: "699",                  // dojazd w dowolne miejsce w Polsce i konfiguracja na miejscu
     planPodstawowy: "49",           // zł / mies.
     planZOpieka: "79",
