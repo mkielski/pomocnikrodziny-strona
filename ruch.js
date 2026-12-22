@@ -25,7 +25,7 @@
 
   /** Tylko na prawdziwej domenie licznik coś wysyła; lokalnie (podgląd, testy) milczy. */
   var DOMENY = ["pomocnikrodziny.pl", "www.pomocnikrodziny.pl"];
-  var SERWER = "https://api.pomocnikrodziny.pl:8443";
+  var SERWER = "https://api.pomocnikrodziny.pl";
   var SITE_EVENTS_PATH = "/v1/public/site-events";
   var SITE_CONFIG_PATH = "/v1/public/site-config";
 

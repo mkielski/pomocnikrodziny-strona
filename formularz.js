@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var ADRES_ZGLOSZEN = "https://api.pomocnikrodziny.pl:8443/v1/public/lead";
+  var ADRES_ZGLOSZEN = "https://api.pomocnikrodziny.pl/v1/public/lead";
   var LIMIT_CZASU_MS = 15000;
 
   var PLANY = ["podstawowy", "z-opieka", "pelna-opieka", "nie-wiem"];
