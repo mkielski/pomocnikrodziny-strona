@@ -492,7 +492,7 @@
             <li><strong>Na miejscu u seniora</strong><b>od <span data-cfg="cennik.wizytaBlisko">999</span> zł</b><span class="opis"><span data-cfg="cennik.wizytaBlisko">999</span> zł do 3 godzin jazdy od Wrocławia, <span data-cfg="cennik.wizytaDaleko">1299</span> zł w pozostałej części Polski. W cenie dojazd i 6 godzin wspólnej pracy nad dostosowaniem całości pod seniora.</span></li>
           </ul>
           <p><strong>Tablet kupujesz w dowolnym sklepie.</strong> Polecamy Samsung Galaxy Tab A11+ 5G: na nim Pomocnik działa od razu. Tabletów nie sprzedajemy.</p>
-          <p><strong>Inny tablet albo smartfon?</strong> Do urządzenia z Androidem 14 lub nowszym dopasujemy Pomocnika za <span data-cfg="cennik.dopasowanie">399</span> zł: działa tak samo, z dużym przyciskiem „Mów”. Model sprawdzimy przed zamówieniem; jeśli dopasowanie się nie uda, nie płacisz.</p>
+          <p><strong>Inny tablet albo telefon?</strong> Do tabletu z Androidem 14 lub nowszym i do telefonu z Androidem 15 lub nowszym dopasujemy Pomocnika za <span data-cfg="cennik.dopasowanie">399</span> zł: działa tak samo, z dużym przyciskiem „Mów”. Model sprawdzimy przed zamówieniem; jeśli dopasowanie się nie uda, nie płacisz.</p>
           <p style="margin-bottom:0"><strong>Karta SIM nie jest konieczna.</strong> Rozmowy z rodziną przez aplikację działają przez Wi‑Fi. Kartę (u wybranego operatora, płacisz mu bezpośrednio)
           potrzebujesz tylko do zwykłych połączeń telefonicznych i SMS-ów.</p>
         </div>
@@ -538,6 +538,19 @@
             <a href="#kontakt" class="btn btn-drugi" data-plan="pelna-opieka" data-ruch="cennik-pelna-opieka">Pytam o Pełną opiekę</a>
           </div>
         </div>
+
+        <div class="karta para" id="para">
+          <h3>Pakiet 1+1 dla obojga rodziców</h3>
+          <p>Dwa urządzenia dla dwojga: dwa tablety, dwa telefony albo tablet i telefon. Abonament jest wyższy tylko o połowę, a za uruchomienie obu płacisz tyle, co za jedno.</p>
+          <ul class="na-start">
+            <li><strong>Podstawowy 1+1</strong><b><span data-cfg="cennik.paraPodstawowy">73,50</span> zł</b><span class="opis">miesięcznie za dwoje, zamiast <span data-cfg="cennik.dwaPodstawowy">98</span>&nbsp;zł za dwa osobne abonamenty</span></li>
+            <li><strong>Z opieką 1+1</strong><b><span data-cfg="cennik.paraZOpieka">118,50</span> zł</b><span class="opis">miesięcznie za dwoje, zamiast <span data-cfg="cennik.dwaZOpieka">158</span>&nbsp;zł za dwa osobne abonamenty</span></li>
+            <li><strong>Pełna opieka 1+1</strong><b><span data-cfg="cennik.paraPelna">193,50</span> zł</b><span class="opis">miesięcznie za dwoje, zamiast <span data-cfg="cennik.dwaPelna">258</span>&nbsp;zł za dwa osobne abonamenty</span></li>
+          </ul>
+          <p>Każde z rodziców ma swoje kontakty, przypomnienia i swój czas rozmów. Ty masz jeden panel dla obojga. <a href="cennik.html#para" data-ruch="cennik-para-wiecej">Zasady i ceny pakietu 1+1</a></p>
+          <a href="#kontakt" class="btn btn-drugi" data-para data-ruch="cennik-para">Pytam o pakiet 1+1</a>
+        </div>
+
         <p class="srodek" style="margin-top:22px">Rodzic rozmawia rzadziej? Są też <a href="cennik.html#pakiety" data-ruch="cennik-pakiety">pakiety rozmów od <span data-cfg="cennik.planKrotkie">19,99</span> zł miesięcznie</a>.</p>
         <p class="srodek" style="color:var(--tekst-sub);font-size:0.95rem">
           Gdy abonament nie jest opłacony, tablet <strong>zawsze dalej dzwoni</strong> i działają zapisane przypomnienia. Szczegóły w cenniku.
@@ -598,25 +611,43 @@
             <input type="tel" id="telefon" name="phone" autocomplete="tel" maxlength="30" aria-describedby="telefon-blad">
             <div class="blad" id="telefon-blad" role="alert"></div>
           </div>
+          <div class="pole zgoda-pole">
+            <input type="checkbox" id="para-pole" name="pair" aria-describedby="para-opis">
+            <label for="para-pole">Dla obojga rodziców (pakiet 1+1)
+              <span class="podpis" id="para-opis">Dwa urządzenia: abonament wyższy o połowę, uruchomienie obu w cenie jednego.</span>
+            </label>
+          </div>
           <div class="pole">
             <label for="plan">Który plan Cię interesuje?</label>
             <select id="plan" name="plan">
-              <option value="z-opieka">Z opieką — 79 zł miesięcznie</option>
-              <option value="podstawowy">Podstawowy — 49 zł miesięcznie</option>
-              <option value="pelna-opieka">Pełna opieka — 129 zł miesięcznie</option>
-              <option value="krotkie-rozmowy">Krótkie rozmowy — 19,99 zł miesięcznie</option>
-              <option value="rozmowy">Rozmowy — 29,99 zł miesięcznie</option>
+              <option value="z-opieka" data-para="Z opieką 1+1 — 118,50 zł miesięcznie">Z opieką — 79 zł miesięcznie</option>
+              <option value="podstawowy" data-para="Podstawowy 1+1 — 73,50 zł miesięcznie">Podstawowy — 49 zł miesięcznie</option>
+              <option value="pelna-opieka" data-para="Pełna opieka 1+1 — 193,50 zł miesięcznie">Pełna opieka — 129 zł miesięcznie</option>
+              <option value="krotkie-rozmowy" data-para="Krótkie rozmowy 1+1 — 29,99 zł mies.">Krótkie rozmowy — 19,99 zł miesięcznie</option>
+              <option value="rozmowy" data-para="Rozmowy 1+1 — 44,99 zł miesięcznie">Rozmowy — 29,99 zł miesięcznie</option>
               <option value="nie-wiem">Nie wiem jeszcze — doradźcie</option>
             </select>
           </div>
           <div class="pole">
-            <label for="tablet">Tablet</label>
-            <select id="tablet" name="tablet">
-              <option value="mam">Mam już tablet (Samsung Galaxy Tab A11+ 5G)</option>
-              <option value="kupie">Dopiero kupię</option>
+            <label for="tablet" data-para="Pierwsze urządzenie">Tablet czy telefon?</label>
+            <select id="tablet" name="tablet" aria-describedby="tablet-opis">
+              <option value="mam">Mam tablet Galaxy Tab A11+ 5G</option>
+              <option value="kupie">Kupię tablet</option>
+              <option value="mam-telefon">Mam telefon z Androidem 15+</option>
+              <option value="kupie-telefon">Kupię telefon z Androidem 15+</option>
               <option value="nie-wiem">Nie wiem jeszcze, proszę o radę</option>
             </select>
-            <p style="margin:6px 0 0;color:var(--tekst-sub)">Wolisz smartfon (Android 14 lub nowszy)? Wybierz „Nie wiem jeszcze” i wpisz model telefonu w wiadomości.</p>
+            <p class="podpis" id="tablet-opis">Android 15+ to wersja 15 albo nowsza. Sprawdzisz ją w telefonie: Ustawienia, potem Informacje o telefonie. Masz inny tablet? Wybierz „Nie wiem jeszcze” i wpisz model w wiadomości.</p>
+          </div>
+          <div class="pole" id="drugie-pole" hidden>
+            <label for="drugie">Drugie urządzenie</label>
+            <select id="drugie" name="second">
+              <option value="mam">Mam tablet Galaxy Tab A11+ 5G</option>
+              <option value="kupie">Kupię tablet</option>
+              <option value="mam-telefon">Mam telefon z Androidem 15+</option>
+              <option value="kupie-telefon">Kupię telefon z Androidem 15+</option>
+              <option value="nie-wiem">Nie wiem jeszcze, proszę o radę</option>
+            </select>
           </div>
           <div class="pole">
             <label for="miasto">Miejscowość <span style="font-weight:400;color:var(--tekst-sub)">(opcjonalnie — jeśli chcesz konfigurację na miejscu)</span></label>
@@ -624,8 +655,8 @@
             <div class="blad" id="miasto-blad" role="alert"></div>
           </div>
           <div class="pole">
-            <label for="wiadomosc">Wiadomość <span style="font-weight:400;color:var(--tekst-sub)">(opcjonalnie, do 1000 znaków)</span></label>
-            <textarea id="wiadomosc" name="message" rows="4" maxlength="1000" aria-describedby="wiadomosc-blad"></textarea>
+            <label for="wiadomosc">Wiadomość <span style="font-weight:400;color:var(--tekst-sub)">(opcjonalnie, do 800 znaków)</span></label>
+            <textarea id="wiadomosc" name="message" rows="4" maxlength="800" aria-describedby="wiadomosc-blad"></textarea>
             <div class="blad" id="wiadomosc-blad" role="alert"></div>
           </div>
           <!-- Pułapka na automaty: ukryta dla ludzi i czytników ekranu, ma zostać pusta. -->

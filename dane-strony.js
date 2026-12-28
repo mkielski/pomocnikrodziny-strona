@@ -39,7 +39,7 @@ const DANE_STRONY = {
     waluta: "zł",
     konfiguracjaQr: "0",            // rodzina ustawia sama kodem QR
     konfiguracja: "299",            // z naszą pomocą, do 2 godzin
-    dopasowanie: "399",             // urządzenie spoza listy, Android 14+
+    dopasowanie: "399",             // urządzenie spoza listy: tablet z Androidem 14+, telefon z Androidem 15+
     wizytaBlisko: "999",            // u seniora, do 3 godzin jazdy od Wrocławia; dojazd i 6 godzin wspólnej pracy w cenie (decyzja 28.12.2026)
     wizytaDaleko: "1299",           // u seniora, pozostała część Polski; zakres ten sam
     planPodstawowy: "49",           // zł / mies.
@@ -47,6 +47,19 @@ const DANE_STRONY = {
     planPelna: "129",
     planKrotkie: "19,99",           // pakiet rozmów (serwer: plan short)
     planRozmowy: "29,99",           // pakiet rozmów (serwer: plan talk)
+    /* Pakiet 1+1 dla obojga rodziców (decyzja 28.12.2026): dwa urządzenia, abonament = 1,5 ceny planu,
+       uruchomienie obu w cenie jednego. Zmieniasz cenę planu wyżej? Przelicz też te trzy grupy
+       i opisy planów w formularzu (index.html, data-jeden i data-para). */
+    paraPodstawowy: "73,50",
+    paraZOpieka: "118,50",
+    paraPelna: "193,50",
+    paraKrotkie: "29,99",
+    paraRozmowy: "44,99",
+    dwaPodstawowy: "98",            // dwa osobne abonamenty, do porównania
+    dwaZOpieka: "158",
+    dwaPelna: "258",
+    dwaKrotkie: "39,98",
+    dwaRozmowy: "59,98",
   },
 
   /* --- Polityka prywatności: numer i data wersji (prywatnosc.html, stopka tej strony) --- */

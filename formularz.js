@@ -16,8 +16,17 @@
   var LIMIT_CZASU_MS = 15000;
 
   var PLANY = ["podstawowy", "z-opieka", "pelna-opieka", "krotkie-rozmowy", "rozmowy", "nie-wiem"];
+  /* Pole „tablet” serwera zna tylko te trzy wartości; telefon i pakiet 1+1 opisujemy w pierwszych wierszach wiadomości. */
   var TABLET = ["mam", "kupie", "nie-wiem"];
-  var MAKS = { name: 80, phone: 30, city: 60, message: 1000 };
+  var URZADZENIA = {
+    "mam": "mam tablet Galaxy Tab A11+ 5G",
+    "kupie": "kupię tablet",
+    "mam-telefon": "mam telefon z Androidem 15+",
+    "kupie-telefon": "kupię telefon z Androidem 15+",
+    "nie-wiem": "nie wiem jeszcze",
+  };
+  /* Serwer przyjmuje do 1000 znaków wiadomości; 200 zostaje na nasze wiersze o urządzeniach. */
+  var MAKS = { name: 80, phone: 30, city: 60, message: 800 };
 
   function pokazBlad(input, komunikat) {
     var box = document.getElementById(input.id + "-blad");
@@ -99,6 +108,23 @@
     return el ? String(el.value).trim() : "";
   }
 
+  function czyPara(form) {
+    var el = form.elements["pair"];
+    return !!(el && el.checked);
+  }
+
+  /* Wiersze o pakiecie 1+1 i o telefonie na początku wiadomości; przy samym tablecie nie ma ich wcale. */
+  function wierszeOUrzadzeniach(form) {
+    var pierwsze = wartosc(form, "tablet");
+    if (czyPara(form)) {
+      return ["Pakiet 1+1 dla obojga rodziców.",
+        "Pierwsze urządzenie: " + (URZADZENIA[pierwsze] || URZADZENIA["nie-wiem"]) + ".",
+        "Drugie urządzenie: " + (URZADZENIA[wartosc(form, "second")] || URZADZENIA["nie-wiem"]) + "."];
+    }
+    if (URZADZENIA[pierwsze] && TABLET.indexOf(pierwsze) === -1) return ["Urządzenie: " + URZADZENIA[pierwsze] + "."];
+    return [];
+  }
+
   /* Zbiera dane w kształcie przyjmowanym przez endpoint. Puste pola opcjonalne pomijamy. */
   function zbudujZgloszenie(form) {
     var z = {
@@ -116,7 +142,10 @@
     if (PLANY.indexOf(plan) !== -1) z.plan = plan;
     if (TABLET.indexOf(tablet) !== -1) z.tablet = tablet;
     if (city) z.city = city;
-    if (message) z.message = message;
+    var wiersze = wierszeOUrzadzeniach(form);
+    if (message && wiersze.length) wiersze.push("");
+    if (message) wiersze.push(message);
+    if (wiersze.length) z.message = wiersze.join("\n");
     var utm = znacznikiLinku();
     Object.keys(utm).forEach(function (k) { z[k] = utm[k]; });
     return z;
@@ -227,10 +256,30 @@
     });
   }
 
+  /* Pakiet 1+1: drugie urządzenie pokazuje się dopiero po zaznaczeniu, a plany pokazują cenę za dwoje. */
+  function initPara(form) {
+    var pole = form.elements["pair"];
+    var drugie = document.getElementById("drugie-pole");
+    if (!pole || !drugie) return;
+    var zmienne = Array.prototype.slice.call(form.querySelectorAll("[data-para]"));
+    zmienne.forEach(function (el) { el.setAttribute("data-jeden", el.textContent); });
+    function odswiez() {
+      drugie.hidden = !pole.checked;
+      zmienne.forEach(function (el) { el.textContent = el.getAttribute(pole.checked ? "data-para" : "data-jeden"); });
+    }
+    function zaznacz() { pole.checked = true; odswiez(); }
+    pole.addEventListener("change", odswiez);
+    try { if (new URLSearchParams(window.location.search).get("para")) pole.checked = true; } catch (e) {}
+    document.querySelectorAll("a[data-para]").forEach(function (el) { el.addEventListener("click", zaznacz); });
+    odswiez(); // także po powrocie na stronę, gdy przeglądarka przywraca zaznaczenie
+    window.addEventListener("pageshow", odswiez);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var form = document.getElementById("formularz-kontakt");
     if (!form) return;
     obsluz(form);
     initWyborPlanu(form);
+    initPara(form);
   });
 })();

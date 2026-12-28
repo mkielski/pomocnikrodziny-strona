@@ -259,6 +259,10 @@ section { padding: 56px 0; }
 .pole input:focus, .pole select:focus, .pole textarea:focus { border-color: var(--focus); outline: none; }
 .pole input[aria-invalid="true"], .pole textarea[aria-invalid="true"] { border-color: var(--akcent); }
 .blad { color: var(--akcent-ciemny); font-weight: 600; font-size: 0.95rem; margin-top: 6px; min-height: 1px; }
+.pole .podpis { display: block; margin: 6px 0 0; font-weight: 400; color: var(--tekst-sub); }
+.pole[hidden] { display: none; }
+.karta.para { margin-top: 28px; border: 2px solid var(--akcent); }
+.karta.para .btn { margin-top: 4px; }
 .zgoda-pole { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
 .zgoda-pole input { width: 24px; height: 24px; margin-top: 4px; }
 .formularz-info {
