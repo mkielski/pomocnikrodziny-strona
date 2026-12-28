@@ -455,3 +455,39 @@ html.ruch-czeka [data-wariant] { visibility: hidden; }
   .filmy .film-szeroki .okno { grid-column: 1; grid-row: 1 / -1; }
   .filmy .film-szeroki > :not(.okno) { grid-column: 2; }
 }
+
+/* ---------- Tabela cen na telefonie: każda pozycja to osobna karta, cena zawsze widoczna (28.12.2026).
+   Tylko tabela z klasą „tabela-karty” (cennik); tabela na stronie prywatności zostaje bez zmian. ---------- */
+@media (max-width: 640px) {
+  .tabela-karty { border: 0; overflow: visible; border-radius: 0; }
+  .tabela-karty table.ceny { display: block; min-width: 0; background: none; }
+  .tabela-karty thead { display: none; }
+  .tabela-karty tbody { display: grid; gap: 12px; }
+  .tabela-karty table.ceny tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; align-items: baseline;
+    background: var(--tlo-karta); border: 1px solid var(--ramka); border-radius: 12px; padding: 16px; }
+  .tabela-karty table.ceny tr :is(th, td) { display: block; padding: 0; border: 0; }
+  .tabela-karty table.ceny tr > :first-child { font-weight: 800; font-size: 1.1rem; }
+  .tabela-karty table.ceny td.kwota { grid-column: 2; grid-row: 1; font-size: 1.35rem; }
+  .tabela-karty table.ceny td.kwota.w-sklepie { font-size: 1.05rem; }
+  .tabela-karty table.ceny tr > :nth-child(2) { grid-column: 1 / -1; }
+}
+
+/* ---------- Ceny na start na stronie głównej: trzy sposoby, cena po prawej (28.12.2026) ---------- */
+.na-start { list-style: none; margin: 0 0 18px; padding: 0; }
+.na-start li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 18px; align-items: baseline;
+  padding: 14px 0; border-bottom: 1px solid var(--ramka); }
+.na-start li:first-child { padding-top: 4px; }
+.na-start strong { font-size: 1.1rem; }
+.na-start b { font-size: 1.35rem; font-weight: 800; white-space: nowrap; }
+.na-start span.opis { grid-column: 1 / -1; color: var(--tekst-sub); }
+@media (min-width: 800px) {
+  .na-start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; margin: 14px 0 24px; padding: 0 0 22px; border-bottom: 1px solid var(--ramka); }
+  .na-start li { display: flex; flex-direction: column; gap: 4px; padding: 0; border: 0; }
+  .na-start li:first-child { padding: 0; }
+  .na-start li + li { padding-left: 28px; border-left: 1px solid var(--ramka); }
+  .na-start b { font-size: 1.9rem; line-height: 1.2; }
+}
+p.srodek { margin-left: auto; margin-right: auto; }
+
+/* ---------- Pojedynczy film przy temacie, którego dotyczy (28.12.2026) ---------- */
+.film-przy-temacie { margin: 24px 0 4px; }

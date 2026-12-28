@@ -91,8 +91,9 @@
   }
 
   /* --- 5. Filmy: układ pionowy na wąskich ekranach, poziomy na szerszych ---
-     W HTML jest wersja pozioma (działa bez JS). Film z preload="none" niczego nie pobiera, więc zmiana źródeł
-     przed odtworzeniem nic nie kosztuje; filmu, który już gra albo ruszył, nie przełączamy. */
+     W HTML jest wersja pozioma (działa bez JS). Filmu, który już gra albo ruszył, nie przełączamy.
+     Pionowy plik podajemy przez atrybut src, a nie przez load(): po load() Chrome pomija preload="none"
+     i od razu zaczyna pobierać każdy film na stronie (zmierzone 28.12.2026), a zmiana src to ustawienie szanuje. */
   function initFilmy() {
     var filmy = document.querySelectorAll("video[data-baza]");
     if (!filmy.length || !window.matchMedia) return;
@@ -105,15 +106,33 @@
         var baza = v.getAttribute("data-baza");
         v.setAttribute("data-uklad", uklad);
         v.setAttribute("poster", baza + "-" + uklad + "-plakat.jpg");
+        var plik = "";
         v.querySelectorAll("source[data-rozszerzenie]").forEach(function (z) {
-          z.setAttribute("src", baza + "-" + uklad + "." + z.getAttribute("data-rozszerzenie"));
+          var adres = baza + "-" + uklad + "." + z.getAttribute("data-rozszerzenie");
+          z.setAttribute("src", adres);
+          if (!plik && v.canPlayType(z.getAttribute("type"))) plik = adres;
         });
         var okno = v.parentNode;
         if (okno && okno.classList) okno.classList.toggle("pion", waski.matches);
-        v.load();
+        if (plik) v.setAttribute("src", plik);
+        else v.load();
       });
     }
     ustaw();
+    /* Chrome na komputerze nie włącza filmu kliknięciem w obraz, dopóki nic nie pobrał (zmierzone 28.12.2026): działa wtedy
+       tylko mały przycisk w rogu. Pierwsze kliknięcie w obraz włącza więc film tutaj; pasek odtwarzacza i wszystkie
+       następne kliknięcia obsługuje sama przeglądarka. */
+    filmy.forEach(function (v) {
+      v.addEventListener("click", function (e) {
+        if (!v.paused || v.readyState > 0) return;
+        if (v.getBoundingClientRect().bottom - e.clientY < 72) return; // pasek odtwarzacza
+        setTimeout(function () {
+          if (!v.paused) return; // ta przeglądarka włączyła film sama
+          var p = v.play();
+          if (p && p.catch) p.catch(function () { /* przycisk odtwarzacza działa dalej */ });
+        }, 0);
+      });
+    });
     if (waski.addEventListener) waski.addEventListener("change", ustaw);
     else if (waski.addListener) waski.addListener(ustaw);
   }

@@ -4,7 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pomocnik Rodziny — tablet, z którym Twój rodzic po prostu rozmawia</title>
-  <meta name="description" content="Tablet dla starszej osoby, z którym się rozmawia. Przygotowujemy go pod konkretnego seniora i opiekujemy się nim na odległość. Konfiguracja od 0 zł, abonament od 19,99 zł miesięcznie.">
+  <meta name="description" content="Tablet dla starszej osoby, z którym się rozmawia. Ustawiasz go w domu, kodem QR, i pomagasz rodzicowi na odległość. Konfiguracja od 0 zł, abonament od 19,99 zł miesięcznie.">
+  <!-- Podgląd linku w Messengerze, WhatsAppie i na Facebooku (28.12.2026) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pomocnik Rodziny">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:url" content="https://pomocnikrodziny.pl/">
+  <meta property="og:title" content="Pomocnik Rodziny: tablet, z którym rodzic po prostu rozmawia">
+  <meta property="og:description" content="Rodzic naciska „Mów” i mówi, a asystent AI dzwoni do bliskich, przypomina i włącza radio. Tablet ustawiasz w domu, a pomagasz na odległość.">
+  <meta property="og:image" content="https://pomocnikrodziny.pl/podglad-linku.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tablet z Pomocnikiem Rodziny: powitanie, duży przycisk „Mów” oraz przyciski „Zadzwoń”, „Radio”, „Gry” i „Pomoc”.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styl.css">
   <script src="ruch.js"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
@@ -47,8 +59,8 @@
           <p class="lead" data-wariant="podtytul">
             <strong data-cfg="marka">Pomocnik Rodziny</strong> to tablet, z którym Twój rodzic po prostu <strong>rozmawia</strong>.
             Naciska jeden przycisk, mówi na głos — a pomocnik, czyli asystent AI, dzwoni do bliskich, przypomina o porze leku
-            (jak budzik), czyta pogodę i wiadomości. My przygotowujemy tablet pod konkretnego człowieka
-            i opiekujemy się nim na odległość. Zdalna pomoc jest zawsze <strong>widoczna na ekranie seniora</strong>.
+            (jak budzik), czyta pogodę i wiadomości. Tablet ustawiasz w domu, kodem QR, a potem pomagasz
+            rodzicowi na odległość. Gdy poprosisz, pomożemy też my. Zdalna pomoc jest zawsze <strong>widoczna na ekranie seniora</strong>.
           </p>
           <!-- Test A/B (ruch.js, README.md „Ruch i testy A/B”): teksty wariantu B. Podgląd: index.html?wariant=B -->
           <template id="wariant-b">
@@ -56,8 +68,8 @@
             <p data-wariant="podtytul">
               Rodzic naciska jeden przycisk i mówi na głos: „Zadzwoń do Ani”, „Jaka jest pogoda?”.
               Pomocnik, czyli asystent AI, dzwoni do bliskich, przypomina o porze leku (jak budzik)
-              i czyta wiadomości. Tablet przychodzi <strong>gotowy, ustawiony pod Twojego rodzica</strong>, a my opiekujemy się nim
-              na odległość. Zdalna pomoc jest zawsze <strong>widoczna na ekranie seniora</strong>.
+              i czyta wiadomości. Tablet ustawiasz w domu, kodem QR, <strong>pod swojego rodzica</strong>, a potem pomagasz mu
+              na odległość. Gdy poprosisz, pomożemy też my. Zdalna pomoc jest zawsze <strong>widoczna na ekranie seniora</strong>.
             </p>
           </template>
           <div class="btn-grupa">
@@ -66,7 +78,7 @@
           </div>
           <p style="margin-top:18px;color:var(--tekst-sub);font-size:1rem">
             Ceny na start: konfiguracja od <strong><span data-cfg="cennik.konfiguracjaQr">0</span> zł</strong> (sam, kodem QR) · abonament od
-            <strong><span data-cfg="cennik.planPodstawowy">49</span> zł</strong> miesięcznie · bez umowy na czas określony
+            <strong><span data-cfg="cennik.planKrotkie">19,99</span> zł</strong> miesięcznie · bez umowy na czas określony
           </p>
         </div>
         <!-- Film „Pomocnik w skrócie”: zawsze 16x9 (bez data-baza, więc strona.js go nie przełącza na pion).
@@ -128,10 +140,46 @@
     <section id="filmy">
       <div class="kontener">
         <h2>Zobacz, jak to działa — na prawdziwych ekranach</h2>
-        <p class="filmy-lead">Krótkie filmy, około pół minuty każdy. Ekrany i słowa Pomocnika pochodzą z prawdziwej aplikacji,
+        <p class="filmy-lead">Krótkie filmy, każdy do minuty. Ekrany i słowa Pomocnika pochodzą z prawdziwej aplikacji,
           imiona są wymyślone, a głosy syntetyczne.
           Napisy są w obrazie, więc obejrzysz je także bez dźwięku; pod każdym filmem jest też jego tekst.</p>
         <div class="filmy filmy-cztery">
+          <article class="film film-szeroki">
+            <h3>Dzień z Pomocnikiem</h3>
+            <p class="film-problem">Od porannych leków po wieczorną rozmowę: jeden zwykły dzień w niecałą minutę.</p>
+            <div class="okno">
+              <video controls preload="none" playsinline poster="filmy/17-dzien-z-pomocnikiem-16x9-plakat.jpg" width="1920" height="1080" data-film="dzien" data-baza="filmy/17-dzien-z-pomocnikiem" data-uklad="16x9" aria-label="Film (55 s): Dzień z Pomocnikiem. Prawdziwe ekrany tabletu po kolei: przypomnienie o lekach, radio włączane głosem, SMS czytany na głos, dzwonienie do bliskich, gry i wieczorna rozmowa z Pomocnikiem.">
+                <source src="filmy/17-dzien-z-pomocnikiem-16x9.mp4" type="video/mp4" data-rozszerzenie="mp4">
+                <source src="filmy/17-dzien-z-pomocnikiem-16x9.webm" type="video/webm" data-rozszerzenie="webm">
+                <track kind="captions" srclang="pl" label="Polski" src="filmy/17-dzien-z-pomocnikiem.vtt">
+                Twoja przeglądarka nie odtwarza filmów. Tekst filmu jest poniżej.
+              </video>
+            </div>
+            <p class="film-zysk">Rodzic radzi sobie sam, a Ty ustawiasz wszystko ze swojego telefonu.</p>
+            <details>
+              <summary>Tekst filmu (55 s)</summary>
+              <p>Pomocnik Rodziny to tablet, z którym rodzic po prostu rozmawia.</p>
+              <p>Przypomina o lekach, na głos i na dużym ekranie.</p>
+              <p>Pomocnik: Halinko, pora na leki: tabletka na ciśnienie.</p>
+              <p>Mama: Już wzięłam.</p>
+              <p>Mama: Włącz Jedynkę.</p>
+              <p>Pomocnik: Włączam Jedynkę.</p>
+              <p>Czyta SMS-y na głos i pomaga odpisać.</p>
+              <p>Dzwoni do bliskich bez szukania numerów.</p>
+              <p>Wyraźnie pokazuje, kto dzwoni.</p>
+              <p>A dla przyjemności ma gry.</p>
+              <p>Pomocnik: Dokończ przysłowie: kto rano wstaje…</p>
+              <p>Mama: …temu Pan Bóg daje.</p>
+              <p>Porozmawia, kiedy w domu jest cicho.</p>
+              <p>Mama: Cicho dziś u mnie wieczorem. Porozmawiasz ze mną chwilę?</p>
+              <p>Pomocnik: Jasne, Halinko, chętnie z tobą pogadam.</p>
+              <p>Litery, kolory, przyciski i głos dopasowujemy do jednej osoby.</p>
+              <p>A rodzina ustawia wszystko ze swojego telefonu.</p>
+              <p>Pomocnik Rodziny. Rodzic sobie radzi, a ty masz spokój.</p>
+            </details>
+            <p class="film-drobne">Pomocnik to asystent AI, nie człowiek. Przypomnienie o leku to budzik. Rozmowa i radio wymagają internetu, a zwykłe połączenia i SMS-y karty SIM. Głosy w filmach są syntetyczne (ElevenLabs).</p>
+          </article>
+
           <article class="film">
             <h3>Mama zapomina o lekach</h3>
             <p class="film-problem">Nie musisz codziennie dzwonić z pytaniem „wzięłaś?”.</p>
@@ -254,7 +302,7 @@
             <div class="ikona" aria-hidden="true">🕊️</div>
             <h3>Spokój</h3>
             <p>Rodzic sam zadzwoni do bliskich, a gdy coś przestanie działać, pomożemy — także zdalnie.
-            Tablet przychodzi gotowy: senior nie musi niczego ustawiać.</p>
+            Ustawianiem zajmuje się rodzina, a senior naciska „Mów” i mówi.</p>
           </div>
           <div class="karta filar">
             <div class="ikona" aria-hidden="true">🛡️</div>
@@ -265,7 +313,7 @@
           <div class="karta filar">
             <div class="ikona" aria-hidden="true">🎛️</div>
             <h3>Jawna pomoc</h3>
-            <p>Zdalnie pomagamy my, na Twoją prośbę albo prośbę rodzica. Każda zdalna pomoc jest
+            <p>Zdalnie pomaga rodzina, a gdy poprosisz, także my. Każda zdalna pomoc jest
             widoczna na ekranie seniora — nic nie dzieje się „za plecami”.</p>
           </div>
           <div class="karta filar">
@@ -310,14 +358,40 @@
       <div class="kontener">
         <h2>Zdalna pomoc — widoczna, nie ukryta</h2>
         <p style="max-width:62ch">
-          Gdy rodzic czegoś nie potrafi, nie musisz jechać przez pół Polski. Zdalnie pomagamy my: możemy zmienić kontakt, ustawić przypomnienie, pokazać, co nacisnąć. Kontakty i ustawienia rodzina zmienia też sama w panelu rodziny na telefonie; w planach Z opieką i Pełna opieka zrobimy to za Ciebie zdalnie. Przypomnienia rodzic ustawia głosem w rozmowie z pomocnikiem.
+          Gdy rodzic czegoś nie potrafi, nie musisz jechać przez pół Polski. Kontakty, przypomnienia i ustawienia zmieniasz w panelu rodziny na telefonie. A kiedy trzeba, łączysz się z tabletem, widzisz jego ekran i pokazujesz, co nacisnąć. W planach Z opieką i Pełna opieka na prośbę zrobimy to za Ciebie. Rodzic też może ustawić przypomnienie: wystarczy, że poprosi o nie pomocnika.
         </p>
-        <div class="zgoda" style="margin-top:12px">
+        <div class="filmy film-przy-temacie">
+          <article class="film film-szeroki">
+            <h3>300 kilometrów</h3>
+            <p class="film-problem">Mama mieszka daleko, a kłopot z tabletem jest dziś?</p>
+            <div class="okno">
+              <video controls preload="none" playsinline poster="filmy/16-trzysta-kilometrow-16x9-plakat.jpg" width="1920" height="1080" data-film="trzysta-km" data-baza="filmy/16-trzysta-kilometrow" data-uklad="16x9" aria-label="Film (28 s): 300 kilometrów. Panel rodziny na telefonie i ekran tabletu: nowy kontakt, większe litery, przypomnienie o wizycie u lekarza i zdalna pomoc, na którą mama się zgadza.">
+                <source src="filmy/16-trzysta-kilometrow-16x9.mp4" type="video/mp4" data-rozszerzenie="mp4">
+                <source src="filmy/16-trzysta-kilometrow-16x9.webm" type="video/webm" data-rozszerzenie="webm">
+                <track kind="captions" srclang="pl" label="Polski" src="filmy/16-trzysta-kilometrow.vtt">
+                Twoja przeglądarka nie odtwarza filmów. Tekst filmu jest poniżej.
+              </video>
+            </div>
+            <p class="film-zysk">Kontakt, większe litery albo wizyta u lekarza: ustawiasz ze swojego telefonu, a gdy coś się zatnie, pomagasz zdalnie.</p>
+            <details>
+              <summary>Tekst filmu (28 s)</summary>
+              <p>Do mamy masz trzysta kilometrów.</p>
+              <p>Do jej tabletu dużo bliżej.</p>
+              <p>Dodajesz wnuka do kontaktów i już jest na ekranie.</p>
+              <p>Powiększasz litery.</p>
+              <p>Dopisujesz wizytę u lekarza.</p>
+              <p>A gdy coś się zatnie, pomagasz zdalnie. Mama widzi, że to Ty, i sama się zgadza.</p>
+              <p>Pomocnik Rodziny. Trzysta kilometrów dalej, a jakby w pokoju obok.</p>
+            </details>
+            <p class="film-drobne">Zdalna pomoc zaczyna się dopiero po zgodzie na tablecie i cały czas ją widać. Głosy w filmach są syntetyczne (ElevenLabs).</p>
+          </article>
+        </div>
+        <div class="zgoda" style="margin-top:22px">
           <h3>Rodzic zawsze widzi, że ktoś pomaga</h3>
           <p>Zdalna pomoc jest <strong>zawsze widoczna na ekranie seniora</strong> — wyraźnym napisem.
           Nic nie dzieje się „za plecami”.</p>
           <ul>
-            <li><strong>Pomagamy my, na prośbę.</strong> Zdalnie pomagamy wtedy, gdy poprosisz Ty albo rodzic.</li>
+            <li><strong>Pomaga rodzina, a na prośbę także my.</strong> Łączymy się z tabletem tylko wtedy, gdy poprosisz Ty albo rodzic.</li>
             <li><strong>Senior wyraża zgodę sam.</strong> Przy pierwszym uruchomieniu na tablecie jest ekran zgody: co pomocnik zapamiętuje i czy zgadza się na pomoc z daleka.</li>
             <li><strong>Kamera tylko za zgodą seniora.</strong> Senior może pokazać coś kamerą tabletu na żywo — zawsze ze znakiem na ekranie i tylko gdy sam to potwierdzi na ekranie. Osoba pomagająca z daleka nie może sama włączyć kamery.</li>
           </ul>
@@ -332,18 +406,48 @@
     <section class="sekcja-tlo" data-ruch-sekcja="dopasowanie">
       <div class="kontener">
         <h2>Dopasowane do tego, jak rodzic widzi, słyszy i dotyka</h2>
-        <p style="max-width:62ch">Przy pierwszym uruchomieniu robimy z seniorem krótkie <strong>dopasowanie</strong> —
-        razem, bez pośpiechu. To ustawienie wyglądu i dźwięku, nie badanie wzroku ani słuchu.</p>
-        <div class="siatka siatka-3" style="margin-top:12px">
+        <p style="max-width:62ch">Na tablecie jest krótkie <strong>dopasowanie</strong>, które robisz razem z rodzicem,
+        bez pośpiechu. To ustawienie wyglądu i dźwięku, nie badanie wzroku ani słuchu.</p>
+        <div class="filmy film-przy-temacie">
+          <article class="film film-szeroki">
+            <h3>Każdy tablet inny</h3>
+            <p class="film-problem">Mama woli jeden przycisk, tata chce pisać, a ciocia kocha krzyżówki?</p>
+            <div class="okno">
+              <video controls preload="none" playsinline poster="filmy/12-kazdy-tablet-inny-16x9-plakat.jpg" width="1920" height="1080" data-film="kazdy-inny" data-baza="filmy/12-kazdy-tablet-inny" data-uklad="16x9" aria-label="Film (32 s): Każdy tablet inny. Osiem prawdziwych ekranów tej samej aplikacji: jeden przycisk, wielkie żółte litery, pisanie zamiast mówienia, zdjęcia bliskich, duże odstępy, krzyżówki, wszystkie funkcje i wersja na telefonie.">
+                <source src="filmy/12-kazdy-tablet-inny-16x9.mp4" type="video/mp4" data-rozszerzenie="mp4">
+                <source src="filmy/12-kazdy-tablet-inny-16x9.webm" type="video/webm" data-rozszerzenie="webm">
+                <track kind="captions" srclang="pl" label="Polski" src="filmy/12-kazdy-tablet-inny.vtt">
+                Twoja przeglądarka nie odtwarza filmów. Tekst filmu jest poniżej.
+              </video>
+            </div>
+            <p class="film-zysk">To ta sama aplikacja, ułożona dla jednej osoby: litery, kolory, przyciski i głos.</p>
+            <details>
+              <summary>Tekst filmu (32 s)</summary>
+              <p>Każdy z tych tabletów to ta sama aplikacja.</p>
+              <p>Pan Jan chciał jeden przycisk.</p>
+              <p>Pani Krystyna, wielkie żółte litery.</p>
+              <p>Pan Tadeusz woli pisać.</p>
+              <p>Pani Zofia dzwoni do bliskich.</p>
+              <p>Pan Stanisław nie trafiał w małe przyciski.</p>
+              <p>Pani Irena kocha krzyżówki.</p>
+              <p>Pani Halina chce mieć wszystko.</p>
+              <p>A pan Marian został przy telefonie.</p>
+              <p>A jaki byłby dla Twojej mamy?</p>
+              <p>Pomocnik Rodziny. Ułożony dla jednej osoby.</p>
+            </details>
+            <p class="film-drobne">Imiona są wymyślone, ekrany prawdziwe. Głosy w filmach są syntetyczne (ElevenLabs).</p>
+          </article>
+        </div>
+        <div class="siatka siatka-3" style="margin-top:22px">
           <div class="karta">
             <div class="ikona" aria-hidden="true">🔠</div>
             <h3>Litery i kontrast</h3>
-            <p>Wielkość liter i kontrast dobieramy tak, żeby rodzic czytał wygodnie.</p>
+            <p>Wielkość liter i kontrast dobierasz tak, żeby rodzic czytał wygodnie.</p>
           </div>
           <div class="karta">
             <div class="ikona" aria-hidden="true">🔊</div>
             <h3>Głośność i tempo mowy</h3>
-            <p>Głośność i tempo, w jakim mówi pomocnik, ustawiamy wspólnie z rodzicem.</p>
+            <p>Głośność i tempo, w jakim mówi pomocnik, ustawiasz wspólnie z rodzicem.</p>
           </div>
           <div class="karta">
             <div class="ikona" aria-hidden="true">👆</div>
@@ -384,12 +488,15 @@
         Płatność ustalimy przy rozmowie; regulamin usługi dostaniesz przed zawarciem umowy.</p>
 
         <div class="karta" style="margin-top:28px">
-          <h3>Na start, jednorazowo: konfiguracja od <span data-cfg="cennik.konfiguracjaQr">0</span> zł</h3>
-          <p>Sam, kodem QR: <span data-cfg="cennik.konfiguracjaQr">0</span> zł. Z naszą pomocą (do 2 godzin: rozmowa z rodziną, ustawienie pod seniora, test,
-          dwa telefony wdrożeniowe w pierwszym miesiącu): <span data-cfg="cennik.konfiguracja">299</span> zł. Na miejscu u seniora, w dowolnym miejscu w Polsce,
-          z dojazdem: <span data-cfg="cennik.wizyta">699</span> zł. Polecamy tablet
-          Samsung Galaxy Tab A11+ 5G, który kupujesz sam w dowolnym sklepie: na nim Pomocnik działa od razu. Tabletów nie sprzedajemy. Jeśli rodzic ma inny tablet albo woli smartfon z Androidem 14 lub nowszym, dopasujemy do niego Pomocnika za <span data-cfg="cennik.dopasowanie">399</span> zł: działa tak samo, z dużym przyciskiem „Mów”. Model sprawdzimy przed zamówieniem; jeśli dopasowanie się nie uda, nie płacisz. Karta SIM nie jest konieczna:
-          rozmowy z rodziną przez aplikację działają przez Wi‑Fi. Kartę SIM (u wybranego operatora, płacisz mu bezpośrednio)
+          <h3>Na start, jednorazowo: wybierasz jeden sposób</h3>
+          <ul class="na-start">
+            <li><strong>Sam, kodem QR</strong><b><span data-cfg="cennik.konfiguracjaQr">0</span> zł</b><span class="opis">Skanujesz kod na nowym tablecie, a kontakty i ustawienia wpisujesz w panelu rodziny na telefonie.</span></li>
+            <li><strong>Z naszą pomocą</strong><b><span data-cfg="cennik.konfiguracja">299</span> zł</b><span class="opis">Do 2 godzin: rozmowa z rodziną, ustawienie pod seniora, test i dwa telefony wdrożeniowe w pierwszym miesiącu.</span></li>
+            <li><strong>Na miejscu u seniora</strong><b><span data-cfg="cennik.wizyta">699</span> zł</b><span class="opis">Przyjeżdżamy w dowolne miejsce w Polsce. Dojazd w cenie.</span></li>
+          </ul>
+          <p><strong>Tablet kupujesz w dowolnym sklepie.</strong> Polecamy Samsung Galaxy Tab A11+ 5G: na nim Pomocnik działa od razu. Tabletów nie sprzedajemy.</p>
+          <p><strong>Inny tablet albo smartfon?</strong> Do urządzenia z Androidem 14 lub nowszym dopasujemy Pomocnika za <span data-cfg="cennik.dopasowanie">399</span> zł: działa tak samo, z dużym przyciskiem „Mów”. Model sprawdzimy przed zamówieniem; jeśli dopasowanie się nie uda, nie płacisz.</p>
+          <p style="margin-bottom:0"><strong>Karta SIM nie jest konieczna.</strong> Rozmowy z rodziną przez aplikację działają przez Wi‑Fi. Kartę (u wybranego operatora, płacisz mu bezpośrednio)
           potrzebujesz tylko do zwykłych połączeń telefonicznych i SMS-ów.</p>
         </div>
 
@@ -434,7 +541,8 @@
             <a href="#kontakt" class="btn btn-drugi" data-plan="pelna-opieka" data-ruch="cennik-pelna-opieka">Pytam o Pełną opiekę</a>
           </div>
         </div>
-        <p class="srodek" style="margin-top:22px;color:var(--tekst-sub);font-size:0.95rem">
+        <p class="srodek" style="margin-top:22px">Rodzic rozmawia rzadziej? Są też <a href="cennik.html#pakiety" data-ruch="cennik-pakiety">pakiety rozmów od <span data-cfg="cennik.planKrotkie">19,99</span> zł miesięcznie</a>.</p>
+        <p class="srodek" style="color:var(--tekst-sub);font-size:0.95rem">
           Gdy abonament nie jest opłacony, tablet <strong>zawsze dalej dzwoni</strong> i działają zapisane przypomnienia. Szczegóły w cenniku.
         </p>
         <p class="srodek"><a href="cennik.html" data-ruch="cennik-wiecej">Pełny cennik i szczegóły →</a></p>
@@ -447,7 +555,7 @@
         <h2>Najczęstsze pytania</h2>
         <details>
           <summary>Czy rodzic musi się tego uczyć?</summary>
-          <p>Nie. Tablet przychodzi gotowy, a rodzic naciska przycisk „Mów” i mówi. Wszystko ustawiamy my, razem z rodziną.</p>
+          <p>Nie. Tablet ustawiasz w domu, kodem QR. Potem rodzic naciska przycisk „Mów” i mówi. Jeśli wolisz, ustawimy go razem z Tobą.</p>
         </details>
         <details>
           <summary>Co, jeśli przestanę płacić abonament?</summary>
@@ -509,7 +617,7 @@
             <label for="tablet">Tablet</label>
             <select id="tablet" name="tablet">
               <option value="mam">Mam już tablet (Samsung Galaxy Tab A11+ 5G)</option>
-              <option value="kupie">Dopiero kupię (zamówię go na Wasz adres albo przyślę)</option>
+              <option value="kupie">Dopiero kupię</option>
               <option value="nie-wiem">Nie wiem jeszcze, proszę o radę</option>
             </select>
             <p style="margin:6px 0 0;color:var(--tekst-sub)">Wolisz smartfon (Android 14 lub nowszy)? Wybierz „Nie wiem jeszcze” i wpisz model telefonu w wiadomości.</p>
