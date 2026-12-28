@@ -40,7 +40,8 @@ const DANE_STRONY = {
     konfiguracjaQr: "0",            // rodzina ustawia sama kodem QR
     konfiguracja: "299",            // z naszą pomocą, do 2 godzin
     dopasowanie: "399",             // urządzenie spoza listy, Android 14+
-    wizyta: "699",                  // dojazd w dowolne miejsce w Polsce i konfiguracja na miejscu
+    wizytaBlisko: "999",            // u seniora, do 3 godzin jazdy od Wrocławia; dojazd i 6 godzin wspólnej pracy w cenie (decyzja 28.12.2026)
+    wizytaDaleko: "1299",           // u seniora, pozostała część Polski; zakres ten sam
     planPodstawowy: "49",           // zł / mies.
     planZOpieka: "79",
     planPelna: "129",
