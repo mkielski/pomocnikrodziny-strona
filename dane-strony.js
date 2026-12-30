@@ -40,6 +40,7 @@ const DANE_STRONY = {
     konfiguracjaQr: "0",            // rodzina ustawia sama kodem QR
     konfiguracja: "299",            // z naszą pomocą, do 2 godzin
     dopasowanie: "399",             // urządzenie spoza listy: tablet z Androidem 14+, telefon z Androidem 15+
+    dopasowanieNowego: "99",       // nowe urządzenie zamiast zepsutego albo zgubionego, gdy trzeba je dopasować, a abonament kosztuje do 50 zł (decyzja 30.12.2026)
     wizytaBlisko: "999",            // u seniora, do 3 godzin jazdy od Wrocławia; dojazd i 6 godzin wspólnej pracy w cenie (decyzja 28.12.2026)
     wizytaDaleko: "1299",           // u seniora, pozostała część Polski; zakres ten sam
     planPodstawowy: "49",           // zł / mies.
@@ -64,8 +65,8 @@ const DANE_STRONY = {
 
   /* --- Polityka prywatności: numer i data wersji (prywatnosc.html, stopka tej strony) --- */
   polityka: {
-    wersja: "3",                    // wersja 3: zapis zgłoszeń z formularza w systemie kontaktów (12 mies.); wersja 2: licznik odwiedzin, ścieżka wizyty, narzędzia tylko za zgodą
-    data: "20.12.2026",
+    wersja: "4",                    // wersja 4: gdzie leżą kontakty i przypomnienia, znaczniki linku przy zgłoszeniu; wersja 3: zapis zgłoszeń z formularza w systemie kontaktów (12 mies.); wersja 2: licznik odwiedzin, ścieżka wizyty, narzędzia tylko za zgodą
+    data: "30.12.2026",
   },
 
   /* --- Linki prawne --- */

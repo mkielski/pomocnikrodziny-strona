@@ -15,6 +15,7 @@
   --akcent:         #a8431f;  /* ciepła terakota — kontrast > 4.5:1 na białym */
   --akcent-ciemny:  #7f2f13;
   --akcent-tlo:     #fbe6dc;
+  --na-akcencie:    #ffffff;  /* napis na przycisku w kolorze akcentu */
   --ramka:          #e0d4c2;
   --zielony:        #1f6b3a;  /* dla stanów „bezpieczne/zgoda" */
   --zielony-tlo:    #e4f1e8;
@@ -36,6 +37,7 @@
     --akcent:         #f0a07c;  /* jaśniejsza terakota — kontrast na ciemnym tle */
     --akcent-ciemny:  #f6b592;
     --akcent-tlo:     #3a251b;
+    --na-akcencie:    #1a1511;  /* na jasnej terakocie biały miał tylko 2,1:1 */
     --ramka:          #3e342a;
     --zielony:        #7bd49a;
     --zielony-tlo:    #1f3326;
@@ -48,7 +50,7 @@
 :root[data-motyw="ciemny"] {
   --tlo:#1a1511; --tlo-karta:#241d17; --tlo-sekcja:#221b15;
   --tekst:#f6efe6; --tekst-sub:#cdbfac; --akcent:#f0a07c; --akcent-ciemny:#f6b592;
-  --akcent-tlo:#3a251b; --ramka:#3e342a; --zielony:#7bd49a; --zielony-tlo:#1f3326;
+  --akcent-tlo:#3a251b; --na-akcencie:#1a1511; --ramka:#3e342a; --zielony:#7bd49a; --zielony-tlo:#1f3326;
   --focus:#8ab6ff; --cien:0 2px 10px rgba(0,0,0,.4); --cien-karta:0 4px 20px rgba(0,0,0,.5);
 }
 
@@ -88,7 +90,7 @@ li  { margin-bottom: 0.4em; }
 }
 .skip-link {
   position: absolute; left: 0; top: -60px;
-  background: var(--akcent); color: #fff; padding: 12px 18px;
+  background: var(--akcent); color: var(--na-akcencie); padding: 12px 18px;
   z-index: 1000; border-radius: 0 0 8px 0; font-weight: 700;
   transition: top 0.15s ease;
 }
@@ -131,8 +133,8 @@ section { padding: 56px 0; }
   padding: 14px 26px; border-radius: 999px; text-decoration: none; cursor: pointer;
   border: 2px solid transparent; transition: transform 0.12s ease, background 0.15s ease;
 }
-.btn-glowny { background: var(--akcent); color: #fff; }
-.btn-glowny:hover { background: var(--akcent-ciemny); color: #fff; transform: translateY(-1px); }
+.btn-glowny { background: var(--akcent); color: var(--na-akcencie); }
+.btn-glowny:hover { background: var(--akcent-ciemny); color: var(--na-akcencie); transform: translateY(-1px); }
 .btn-drugi { background: transparent; color: var(--akcent); border-color: var(--akcent); }
 .btn-drugi:hover { background: var(--akcent-tlo); color: var(--akcent-ciemny); }
 .btn-grupa { display: flex; flex-wrap: wrap; gap: 14px; }
@@ -213,7 +215,7 @@ section { padding: 56px 0; }
 .plan { position: relative; display: flex; flex-direction: column; }
 .plan.wyrozniony { border-color: var(--akcent); border-width: 2px; box-shadow: var(--cien-karta); }
 .plan .wstazka {
-  position: absolute; top: -14px; left: 26px; background: var(--akcent); color: #fff;
+  position: absolute; top: -14px; left: 26px; background: var(--akcent); color: var(--na-akcencie);
   padding: 4px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
 }
 .plan .cena { font-size: 2.4rem; font-weight: 800; color: var(--tekst); }
